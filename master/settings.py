@@ -184,12 +184,12 @@ CLOUDINARY_URL = config('CLOUDINARY_URL')
 
 
 DATABASES = {
-    '': dj_database_url.config(
+    'default': dj_database_url.config(
         default=config('DATABASE_URL'),
         conn_max_age=600,
         ssl_require=True
     ),
-    'default': dj_database_url.config(
+    'db2': dj_database_url.config(
         default=config('DATABASE_URL_2'),  # ← add this to your `.env`
         conn_max_age=600,
         ssl_require=True
