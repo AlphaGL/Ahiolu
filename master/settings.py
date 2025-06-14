@@ -39,7 +39,12 @@ SECRET_KEY = config('SECRET_KEY')
 # For debug
 DEBUG = config('DEBUG', default=False, cast=bool)
 
+
+#### Deployment
 ALLOWED_HOSTS =['www.ahiolu.com', 'ahiolu.com', 'https://ahiolu.com']
+
+#### Local Test
+ALLOWED_HOSTS =['*']
 
 
 # Application definition
@@ -178,23 +183,18 @@ WSGI_APPLICATION = 'master.wsgi.application'
 CLOUDINARY_URL = config('CLOUDINARY_URL')
 
 
-# DATABASES = {
-#     'default': dj_database_url.config(
-#         default='postgres://postgres:Ibeawuchi242@db.olfxrtmhucoxyjwepzlw.supabase.co:5432/postgres'
-#     )
-# }
-
-
-
 DATABASES = {
-    'default': dj_database_url.config(
+    '': dj_database_url.config(
         default=config('DATABASE_URL'),
         conn_max_age=600,
         ssl_require=True
-    )
+    ),
+    'default': dj_database_url.config(
+        default=config('DATABASE_URL_2'),  # ← add this to your `.env`
+        conn_max_age=600,
+        ssl_require=True
+    ),
 }
-
-
 
 
 
