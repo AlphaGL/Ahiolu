@@ -39,10 +39,6 @@ SECRET_KEY = config('SECRET_KEY')
 # For debug
 DEBUG = config('DEBUG', default=False, cast=bool)
 
-
-#### Deployment
-ALLOWED_HOSTS =['www.ahiolu.com', 'ahiolu.com', 'https://ahiolu.com']
-
 #### Local Test
 ALLOWED_HOSTS =['*']
 
