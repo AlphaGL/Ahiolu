@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.humanize',
     
     # My apps
     'main.apps.MainConfig',
@@ -182,11 +183,6 @@ CLOUDINARY_URL = config('CLOUDINARY_URL')
 DATABASES = {
     'default': dj_database_url.config(
         default=config('DATABASE_URL'),
-        conn_max_age=600,
-        ssl_require=True
-    ),
-    'db2': dj_database_url.config(
-        default=config('DATABASE_URL_2'),  # ← add this to your `.env`
         conn_max_age=600,
         ssl_require=True
     ),

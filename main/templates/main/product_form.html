@@ -1,129 +1,348 @@
 {% extends 'main/base.html' %}
 {% load static %}
-{% block title %}
-  {% if product %}
-    Edit Product
-  {% else %}
-    Add Product
-  {% endif %}
-{% endblock %}
+{% block title %}{% if product %}Edit Product{% else %}Add Product{% endif %}{% endblock %}
 {% block content %}
-<!-- Page Title -->
-<div class="page-title dark-background" data-aos="fade" style="background-image: url({% static 'assets/img/page-title-bg.webp' %});">
-<div class="container position-relative">
-  <br><br><br>
-  <h1>{% if product %}Edit Product{% else %}Add a New Product{% endif %}</h1>
-  <nav class="breadcrumbs">
-    <ol>
-      <li><a href="{% url 'home' %}">Home</a></li>
-      <li class="current">{% if product %}Edit Product{% else %}Add Product{% endif %}</li>
-    </ol>
-  </nav>
-</div>
-</div><!-- End Page Title -->
 
-<!-- Form Section -->
-<section class="py-4">
-<div class="container">
-  <div class="row justify-content-center">
-    <div class="col-lg-7">
-      <div class="card shadow-sm border border-secondary">
-        <div class="card-header bg-secondary text-white text-center">
-          <h4 class="fw-semibold my-2">{% if product %}Edit Product{% else %}Product Information{% endif %}</h4>
+<main class="main">
+  <!-- Hero Section -->
+  <section class="form-hero">
+    <div class="container">
+      <h1 class="hero-title">
+        {% if product %}
+          <i class="bi bi-pencil-square"></i> Edit Product
+        {% else %}
+          <i class="bi bi-plus-circle"></i> List Your Product
+        {% endif %}
+      </h1>
+      <p class="hero-subtitle">Fill in the details below to {% if product %}update{% else %}list{% endif %} your product</p>
+    </div>
+  </section>
+
+  <!-- Form Section -->
+  <section class="form-section">
+    <div class="container">
+      <div class="form-wrapper">
+        <!-- Info Box -->
+        <div class="info-box">
+          <div class="info-icon">
+            <i class="bi bi-info-circle"></i>
+          </div>
+          <h3>{% if product %}Product Editing Rules{% else %}Product Listing Rules{% endif %}</h3>
+          {% if product %}
+            <ul>
+              <li><strong>Editing Fee:</strong> No additional fee for editing</li>
+              <li><strong>Promotion:</strong> Contact support to promote existing products</li>
+              <li>All changes require approval</li>
+            </ul>
+          {% else %}
+            <ul>
+              <li><strong>Listing Fee:</strong> ₦1,000 per product</li>
+              <li><strong>Promotion Fee:</strong> Additional ₦1,000 (optional)</li>
+              <li>All fees are non-refundable</li>
+            </ul>
+          {% endif %}
         </div>
-        <div class="card-body px-4 py-4">
-          
-          <!-- Display the Product Listing Rules -->
-          <div class="alert alert-info mb-4">
-            {% if product %}
-            <h5 class="alert-heading">Important: Product Editing Rules</h5>
-            <p><strong>Editing Fee:</strong> There is no additional fee for editing a product, but any changes you make will be subject to approval.</p>
-            <p><strong>Promotion Fee:</strong> If you want to update your product promotion, an additional 1,000 Naira will be charged.</p>
-            <p><em>If you want to promot any <strong>Product</strong> Kindly contact support to promot any existing product</em></p>
-            {% else %}
-            <h5 class="alert-heading">Important: Product Listing Rules</h5>
-            <p><strong>Posting Fee:</strong> A fee of 1,000 Naira will be charged for each product you list.</p>
-            <p><strong>Promotion Fee:</strong> If you wish to promote your product, an additional fee of 1,000 Naira will be charged. To promote your product, simply check the 'Promote this product' checkbox.</p>
-            <p><em>Please note that these fees are non-refundable.</em></p>
-            {% endif %}
+
+        <!-- Error Messages -->
+        {% if messages %}
+          <div class="messages-box">
+            {% for message in messages %}
+              <div class="message-item {% if message.tags %}{{ message.tags }}{% endif %}">
+                <i class="bi bi-exclamation-circle"></i>
+                {{ message }}
+              </div>
+            {% endfor %}
           </div>
-            <div class="card-body px-4 py-4">
-              <div class="text-danger">
-                {% if messages %}
-                <div class="alert">
-                    {% for message in messages %}
-                        <p>{{ message }}</p>
-                    {% endfor %}
+        {% endif %}
+
+        <!-- Form -->
+        <div class="form-card">
+          <form method="post" enctype="multipart/form-data" class="modern-form">
+            {% csrf_token %}
+            
+            <div class="form-grid">
+              {% for field in form %}
+                <div class="form-group {% if field.name == 'product_description' %}full-width{% endif %}">
+                  <label for="{{ field.id_for_label }}" class="form-label">
+                    {{ field.label }}
+                    {% if field.field.required %}<span class="required">*</span>{% endif %}
+                  </label>
+                  {{ field }}
+                  {% if field.errors %}
+                    <div class="field-error">
+                      <i class="bi bi-x-circle"></i>
+                      {{ field.errors|striptags }}
+                    </div>
+                  {% endif %}
+                  {% if field.help_text %}
+                    <small class="field-help">{{ field.help_text }}</small>
+                  {% endif %}
                 </div>
-            {% endif %}
+              {% endfor %}
             </div>
-              <form method="post" enctype="multipart/form-data">
-                {% csrf_token %}
-                <div class="row g-3">
-                  {% for field in form %}
-                  <div class="col-md-6">
-                    <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}</label>
-                    {{ field }}
-                    {% if field.errors %}
-                    <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
-                    {% endif %}
-                  </div>
-                  {% endfor %}
-                </div>
-                <div class="text-center mt-4">
-                  <button type="submit" class="btn btn-dark px-4 py-2">Submit</button>
-                </div>
-              </form>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-submit">
+                <i class="bi bi-check-circle"></i>
+                {% if product %}Update Product{% else %}Submit Product{% endif %}
+              </button>
+              <a href="{% url 'user_dashboard' %}" class="btn-cancel">
+                <i class="bi bi-x-circle"></i>
+                Cancel
+              </a>
             </div>
-          </div>
+          </form>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<!-- Additional Styling -->
 <style>
-  /* Engineering-Styled Form */
-  .page-title {
-    border-bottom: 4px solid #888;
-  }
-  .form-label {
-    font-weight: 600;
-    color: #333;
-  }
-  input, select, textarea {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #888;
-    border-radius: 6px;
-    background-color: #f8f9fa;
-  }
-  input:focus, select:focus, textarea:focus {
-    border-color: #555;
-    background-color: white;
-    outline: none;
-  }
-  .btn-dark {
-    background-color: #333;
-    border-radius: 5px;
-    font-weight: 600;
-  }
-  .btn-dark:hover {
-    background-color: #222;
-  }
-  .card {
-    border-radius: 8px;
-  }
-  .alert-info {
-  border-radius: 6px;
-  background-color: #d1ecf1;
-  border-color: #bee5eb;
-  color: #0c5460;
+.form-hero {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  padding: 60px 20px;
+  text-align: center;
+  color: white;
 }
-.alert-heading {
-  font-weight: 600;
-  color: #0c5460;
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.95;
+}
+
+.form-section {
+  padding: 60px 20px;
+  background: #f8f9fa;
+}
+
+.form-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.info-box {
+  background: linear-gradient(135deg, #fff4f0 0%, #fff 100%);
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  border-left: 5px solid #ff6b35;
+}
+
+.info-icon {
+  font-size: 2.5rem;
+  color: #ff6b35;
+  margin-bottom: 15px;
+}
+
+.info-box h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 15px;
+}
+
+.info-box ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.info-box li {
+  padding: 10px 0 10px 30px;
+  position: relative;
+  color: #666;
+  line-height: 1.6;
+}
+
+.info-box li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #ff6b35;
+  font-weight: 900;
+}
+
+.messages-box {
+  margin-bottom: 30px;
+}
+
+.message-item {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-left: 5px solid #ff6b35;
+}
+
+.message-item i {
+  font-size: 1.5rem;
+  color: #ff6b35;
+}
+
+.form-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  display: block;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.required {
+  color: #ff6b35;
+  margin-left: 3px;
+}
+
+.modern-form input[type="text"],
+.modern-form input[type="number"],
+.modern-form input[type="email"],
+.modern-form input[type="tel"],
+.modern-form input[type="file"],
+.modern-form select,
+.modern-form textarea {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s;
+  background: #f8f9fa;
+}
+
+.modern-form input:focus,
+.modern-form select:focus,
+.modern-form textarea:focus {
+  border-color: #ff6b35;
+  background: white;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+.modern-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.modern-form input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #dc3545;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.field-help {
+  display: block;
+  color: #999;
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-submit, .btn-cancel {
+  padding: 15px 40px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-submit {
+  background: #ff6b35;
+  color: white;
+}
+
+.btn-submit:hover {
+  background: #e85a28;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+}
+
+.btn-cancel {
+  background: white;
+  color: #000;
+  border: 2px solid #000;
+}
+
+.btn-cancel:hover {
+  background: #000;
+  color: white;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 1.8rem;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .form-card {
+    padding: 25px;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .btn-submit, .btn-cancel {
+    width: 100%;
+    justify-content: center;
+  }
 }
 </style>
 

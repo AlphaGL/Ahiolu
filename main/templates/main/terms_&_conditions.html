@@ -1,80 +1,343 @@
 {% extends 'main/base.html' %}
 {% load static %}
 {% block title %}Terms and Conditions{% endblock %}
-
 {% block content %}
 
 <main class="main">
-
-  <!-- Page Title -->
-  <div class="page-title dark-background" data-aos="fade" style="background-image: url({% static 'assets/img/page-title-bg.webp' %});">
-    <div class="container position-relative">
-      <br><br><br>
-      <h1>Terms and Conditions</h1>
-      <p>These terms govern your use of Ahiolu services and products.</p>
-      <nav class="breadcrumbs">
-        <ol>
-          <li><a href="{% url 'home' %}">Home</a></li>
-          <li class="current">Terms and Conditions</li>
-        </ol>
-      </nav>
+  <!-- Hero Section -->
+  <section class="terms-hero">
+    <div class="container">
+      <h1 class="hero-title">Terms & Conditions</h1>
+      <p class="hero-subtitle">Please read these terms carefully before using our platform</p>
+      <div class="last-updated">Effective Date: October 2024</div>
     </div>
-  </div><!-- End Page Title -->
+  </section>
 
-  <!-- Terms and Conditions Content -->
-  <section id="terms-section" class="terms-section section">
-    <div class="container section-title" data-aos="fade-up">
-      <h3>Terms and Conditions</h3>
-    </div><!-- End Section Title -->
+  <!-- Content Section -->
+  <section class="terms-content">
+    <div class="container">
+      <div class="content-wrapper">
+        <div class="terms-intro">
+          <p class="intro-text">By accessing or using Ahiolu, you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, you must not use our services.</p>
+        </div>
 
-    <div class="container" data-aos="fade-up">
-      <h4>1. Introduction</h4>
-      <p>Welcome to Ahiolu. These Terms and Conditions ("Terms") govern your access to and use of our services and products. By accessing or using our website, you agree to these terms in full. If you disagree with any part of these terms, you must not use our services.</p>
+        <div class="terms-sections">
+          <div class="terms-section">
+            <div class="section-number">01</div>
+            <h2>Introduction</h2>
+            <p>Welcome to Ahiolu. These Terms and Conditions govern your access to and use of our services and products. By accessing our website, you agree to these terms in full.</p>
+          </div>
 
-      <h4>2. Definitions</h4>
-      <ul>
-        <li><strong>"Website"</strong> refers to the Ahiolu platform, including all its pages, features, and content.</li>
-        <li><strong>"User"</strong> refers to anyone accessing or using the Website to book services or purchase products.</li>
-        <li><strong>"Services"</strong> refers to professional services provided by Ahiolu.</li>
-        <li><strong>"Products"</strong> refers to physical goods available for purchase on the Website.</li>
-      </ul>
+          <div class="terms-section">
+            <div class="section-number">02</div>
+            <h2>Definitions</h2>
+            <ul>
+              <li><strong>"Website"</strong> refers to the Ahiolu platform, including all its pages, features, and content.</li>
+              <li><strong>"User"</strong> refers to anyone accessing or using the Website to book services or purchase products.</li>
+              <li><strong>"Services"</strong> refers to professional services provided through Ahiolu.</li>
+              <li><strong>"Products"</strong> refers to physical goods available for purchase on the Website.</li>
+            </ul>
+          </div>
 
-      <h4>3. Account Registration</h4>
-      <p>To access certain features, users must register for an account. You agree to provide accurate and complete information during the registration process. You are responsible for maintaining the confidentiality of your account details and notifying Ahiolu of any unauthorized access.</p>
+          <div class="terms-section">
+            <div class="section-number">03</div>
+            <h2>Account Registration</h2>
+            <p>To access certain features, users must register for an account. You agree to:</p>
+            <ul>
+              <li>Provide accurate and complete information</li>
+              <li>Maintain the confidentiality of your account details</li>
+              <li>Notify Ahiolu of any unauthorized access</li>
+              <li>Accept responsibility for all activities under your account</li>
+            </ul>
+          </div>
 
-      <h4>4. Service Booking</h4>
-      <p>When booking services, you agree to the terms specified for each service, users will have to contact the person(s) or firm rendering the service directly.</p>
+          <div class="terms-section">
+            <div class="section-number">04</div>
+            <h2>Service Booking</h2>
+            <p>When booking services:</p>
+            <ul>
+              <li>You agree to the terms specified for each service</li>
+              <li>You must contact the service provider directly</li>
+              <li>Ahiolu acts as a platform connecting users and providers</li>
+              <li>Service quality is the responsibility of the provider</li>
+            </ul>
+          </div>
 
-      <h4>5. Product Purchases</h4>
-      <p>All product purchases are subject to availability. Prices for products are listed on the Website and may change without prior notice. User will have to contact the product seller directly to negotiate about the price or talk more about the product as they wish.</p>
+          <div class="terms-section">
+            <div class="section-number">05</div>
+            <h2>Product Purchases</h2>
+            <p>All product purchases are subject to:</p>
+            <ul>
+              <li>Product availability at time of purchase</li>
+              <li>Prices listed may change without prior notice</li>
+              <li>Direct contact with sellers for negotiations</li>
+              <li>Seller responsibility for product quality</li>
+            </ul>
+          </div>
 
-      <h4>6. Payment</h4>
-      <p>All services and products listed on Ahiolu require payment before they are published or made available on the Website. Payment must be made in full through our secure payment gateways before the services are rendered or products are posted. Ahiolu accepts various forms of payment, including credit cards and online payment systems like Paystack. By making a payment, you confirm that the information you provide is accurate and complete, and you agree to the charges associated with the service or product.</p>
+          <div class="terms-section">
+            <div class="section-number">06</div>
+            <h2>Payment</h2>
+            <div class="highlight-box">
+              <p>All services and products listed on Ahiolu require payment before publication:</p>
+              <ul>
+                <li>Listing fee: ₦1,000 for products and services</li>
+                <li>Promotion fee: Additional ₦1,000 (optional)</li>
+                <li>Payment must be made through our secure gateways</li>
+                <li>All fees are non-refundable</li>
+              </ul>
+            </div>
+          </div>
 
-      <h3>7. User Responsibilities</h3>
-      <p>As a user of Ahiolu, you agree not to:</p>
-      <ul>
-        <li>Engage in any unlawful activities on the Website.</li>
-        <li>Upload or distribute harmful or malicious software.</li>
-        <li>Impersonate any other individual or entity.</li>
-        <li>Engage in activities that could disrupt the functioning of the Website or services.</li>
-      </ul>
+          <div class="terms-section">
+            <div class="section-number">07</div>
+            <h2>User Responsibilities</h2>
+            <p>As a user of Ahiolu, you agree not to:</p>
+            <ul>
+              <li>Engage in any unlawful activities</li>
+              <li>Upload harmful or malicious software</li>
+              <li>Impersonate any other individual or entity</li>
+              <li>Disrupt the functioning of the Website</li>
+              <li>Post false or misleading information</li>
+            </ul>
+          </div>
 
-      <h4>8. Limitation of Liability</h4>
-      <p>Ahiolu will not be liable for any direct, indirect, incidental, or consequential damages arising from your use of the Website or services. This includes but is not limited to damages resulting from service interruptions, data loss, or unauthorized access to your account.</p>
+          <div class="terms-section">
+            <div class="section-number">08</div>
+            <h2>Limitation of Liability</h2>
+            <p>Ahiolu will not be liable for:</p>
+            <ul>
+              <li>Direct or indirect damages from using our services</li>
+              <li>Service interruptions or data loss</li>
+              <li>Unauthorized access to your account</li>
+              <li>Actions of service providers or sellers</li>
+              <li>Quality of products or services</li>
+            </ul>
+          </div>
 
-      <h4>9. Modifications to Terms</h4>
-      <p>Ahiolu reserves the right to modify these Terms at any time. Changes to the Terms will be posted on this page with an updated effective date. Continued use of the Website after such changes constitutes your acceptance of the updated Terms.</p>
+          <div class="terms-section">
+            <div class="section-number">09</div>
+            <h2>Modifications to Terms</h2>
+            <p>Ahiolu reserves the right to modify these Terms at any time. Changes will be posted on this page with an updated effective date. Continued use after changes constitutes acceptance of updated Terms.</p>
+          </div>
 
-      <h4>10. Governing Law</h4>
-      <p>These Terms and Conditions are governed by the laws of Nigeria. Any disputes arising from the use of the Website or services shall be resolved in the courts of Nigeria.</p>
+          <div class="terms-section">
+            <div class="section-number">10</div>
+            <h2>Governing Law</h2>
+            <p>These Terms and Conditions are governed by the laws of Nigeria. Any disputes shall be resolved in the courts of Nigeria.</p>
+          </div>
+        </div>
 
-      <h4>11. Contact Information</h4>
-      <p>If you have any questions or concerns regarding these Terms and Conditions, please contact us at:</p>
-      <p>Email: <a href="mailto:engnrgeorgeiyke@gmail.com.com">support@ahiolu.com</a></p>
+        <div class="contact-box">
+          <div class="contact-icon">
+            <i class="bi bi-question-circle"></i>
+          </div>
+          <h3>Have Questions?</h3>
+          <p>If you have any questions regarding these Terms and Conditions:</p>
+          <a href="mailto:support@ahiolu.com" class="contact-email">support@ahiolu.com</a>
+        </div>
+      </div>
     </div>
-  </section><!-- /Terms Section -->
-
+  </section>
 </main>
+
+<style>
+.terms-hero {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  padding: 80px 20px;
+  text-align: center;
+  color: white;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  opacity: 0.95;
+  margin-bottom: 20px;
+}
+
+.last-updated {
+  display: inline-block;
+  padding: 8px 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  border-radius: 50px;
+  font-size: 0.9rem;
+}
+
+.terms-content {
+  padding: 80px 20px;
+  background: #f8f9fa;
+}
+
+.content-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.terms-intro {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+  border-left: 5px solid #ff6b35;
+}
+
+.intro-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #333;
+  margin: 0;
+}
+
+.terms-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.terms-section {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.terms-section:hover {
+  transform: translateX(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.section-number {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  font-size: 3rem;
+  font-weight: 900;
+  color: #ff6b35;
+  opacity: 0.1;
+}
+
+.terms-section h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 20px;
+}
+
+.terms-section p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.terms-section ul {
+  margin: 20px 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.terms-section li {
+  padding: 12px 0 12px 35px;
+  position: relative;
+  font-size: 1.05rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+.terms-section li:before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #ff6b35;
+  font-weight: 900;
+  font-size: 1.5rem;
+}
+
+.highlight-box {
+  background: #fff4f0;
+  padding: 25px;
+  border-radius: 15px;
+  border-left: 4px solid #ff6b35;
+  margin: 20px 0;
+}
+
+.highlight-box p {
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.contact-box {
+  background: linear-gradient(135deg, #000 0%, #333 100%);
+  padding: 50px 40px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  margin-top: 50px;
+}
+
+.contact-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.contact-box h3 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.contact-box p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  opacity: 0.95;
+}
+
+.contact-email {
+  display: inline-block;
+  padding: 15px 40px;
+  background: #ff6b35;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.3s;
+}
+
+.contact-email:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+  background: #e85a28;
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .terms-intro, .terms-section, .contact-box {
+    padding: 30px 25px;
+  }
+  
+  .section-number {
+    font-size: 2rem;
+    top: 20px;
+    right: 20px;
+  }
+  
+  .terms-section:hover {
+    transform: translateX(5px);
+  }
+}
+</style>
 
 {% endblock %}

@@ -8,269 +8,719 @@
   <title>{% block title %}{% endblock %}</title>
 
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Ahiolu is your all-in-one online platform for booking professional services and shopping high-quality products. Discover affordable items and trusted experts for your every need.">
-  <meta name="keywords" content="Ahiolu, online shopping, service booking, product marketplace, buy electronics, book cleaning service, affordable products, hire experts, Nigeria online store, book now, shop online, compare prices, Jumia alternative, Amazon Nigeria, Temu Nigeria, Jiji services, eCommerce Nigeria">
-
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="Ahiolu - Book Trusted Services & Shop Quality Products">
-  <meta property="og:description" content="Explore Ahiolu's trusted marketplace for affordable products and service providers across Nigeria. Shop now, book services instantly!">
-  <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSr_FmkQsUEg2fuM60WF7mQNn5BYf552AfdPVLDdZW6IUqA1hxJqQ3DgfnEtzp2m1OcL2ZJI0IvAZoH5_pZsw4LdMqSaccKqP_JVK1Ep1g6i_SqUsEfl3g7pZtJ7pDf1c3Yo__SR_y5PN0IQYRB0uwE6dbSTBJd_1WLWqYlMjNEHglXrWVzZTjRH_0uys/s320/ChatGPT%20Image%20Apr%2016,%202025,%2011_00_02%20AM.png">
-  <meta property="og:url" content="https://www.ahiolu.com">
-  <meta property="og:type" content="website">
+  <meta name="description" content="Ahiolu - Your trusted marketplace for quality products and professional services in Nigeria. Shop smart, hire experts.">
+  <meta name="keywords" content="Ahiolu, online shopping, service booking, Nigeria marketplace, buy products, hire professionals">
 
   <!-- Favicon -->
-  <link rel="icon" style="border-radius: 50%;" type="image/png" sizes="32x32" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSr_FmkQsUEg2fuM60WF7mQNn5BYf552AfdPVLDdZW6IUqA1hxJqQ3DgfnEtzp2m1OcL2ZJI0IvAZoH5_pZsw4LdMqSaccKqP_JVK1Ep1g6i_SqUsEfl3g7pZtJ7pDf1c3Yo__SR_y5PN0IQYRB0uwE6dbSTBJd_1WLWqYlMjNEHglXrWVzZTjRH_0uys/s320/ChatGPT%20Image%20Apr%2016,%202025,%2011_00_02%20AM.png">
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSr_FmkQsUEg2fuM60WF7mQNn5BYf552AfdPVLDdZW6IUqA1hxJqQ3DgfnEtzp2m1OcL2ZJI0IvAZoH5_pZsw4LdMqSaccKqP_JVK1Ep1g6i_SqUsEfl3g7pZtJ7pDf1c3Yo__SR_y5PN0IQYRB0uwE6dbSTBJd_1WLWqYlMjNEHglXrWVzZTjRH_0uys/s320/ChatGPT%20Image%20Apr%2016,%202025,%2011_00_02%20AM.png">
 
   <!-- Fonts -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Raleway:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
   <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
-  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
-  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
-  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
 
-  <!-- Main CSS File -->
-  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+  <style>
+    :root {
+      --orange-primary: #FF6B35;
+      --orange-light: #FF8F5E;
+      --orange-dark: #E55A2B;
+      --black-primary: #1A1A1A;
+      --black-light: #2D2D2D;
+      --white: #FFFFFF;
+      --gray-light: #F5F5F5;
+      --gray-medium: #E0E0E0;
+    }
 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--black-primary);
+    }
+
+    /* Premium Header */
+    .premium-header {
+      background: var(--black-primary);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .header-top {
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-dark));
+      padding: 8px 0;
+      text-align: center;
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .header-main {
+      padding: 15px 0;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      gap: 15px;
+      transition: transform 0.3s;
+    }
+
+    .logo-section:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+      border: 2px solid var(--orange-primary);
+    }
+
+    .logo-text {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -1px;
+      text-shadow: 0 2px 10px rgba(255, 107, 53, 0.3);
+    }
+
+    .logo-text span {
+      color: var(--orange-primary);
+    }
+
+    /* Premium Navigation */
+    .premium-nav {
+      display: flex;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .nav-item {
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s;
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .nav-item::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange-primary), var(--orange-light));
+      transition: all 0.3s;
+      transform: translateX(-50%);
+    }
+
+    .nav-item:hover {
+      color: var(--orange-primary);
+    }
+
+    .nav-item:hover::before,
+    .nav-item.active::before {
+      width: 100%;
+    }
+
+    .nav-item.active {
+      color: var(--orange-primary);
+    }
+
+    /* User Actions */
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .btn-premium-login {
+      padding: 12px 30px;
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-dark));
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-premium-login:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 107, 53, 0.6);
+      color: var(--white);
+    }
+
+    .user-dropdown-premium {
+      position: relative;
+    }
+
+    .user-btn-premium {
+      background: var(--black-light);
+      border: 2px solid var(--orange-primary);
+      padding: 12px 25px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+
+    .user-btn-premium:hover {
+      background: var(--orange-primary);
+      transform: scale(1.05);
+    }
+
+    .dropdown-menu-premium {
+      position: absolute;
+      top: 120%;
+      right: 0;
+      background: var(--black-primary);
+      border: 2px solid var(--orange-primary);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      min-width: 220px;
+      padding: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s;
+    }
+
+    .user-dropdown-premium:hover .dropdown-menu-premium {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-item-premium {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--white);
+      border-radius: 10px;
+      transition: all 0.2s;
+      font-weight: 600;
+    }
+
+    .dropdown-item-premium:hover {
+      background: var(--orange-primary);
+      color: var(--white);
+      transform: translateX(5px);
+    }
+
+    .dropdown-divider-premium {
+      height: 2px;
+      background: var(--orange-primary);
+      margin: 8px 0;
+    }
+
+    /* Mobile Toggle */
+    .mobile-toggle-premium {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      color: var(--white);
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 280px;
+      height: 100vh;
+      background: var(--black-primary);
+      box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+      transition: right 0.3s;
+      z-index: 2000;
+      overflow-y: auto;
+    }
+
+    .mobile-menu.active {
+      right: 0;
+    }
+
+    .mobile-menu-header {
+      padding: 20px;
+      border-bottom: 2px solid var(--orange-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mobile-menu-header h3 {
+      color: var(--white);
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .mobile-menu-close {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    .mobile-menu-content {
+      padding: 20px;
+    }
+
+    .mobile-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      text-decoration: none;
+      color: var(--white);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .mobile-nav-item:hover,
+    .mobile-nav-item.active {
+      background: var(--orange-primary);
+      color: var(--white);
+      transform: translateX(10px);
+    }
+
+    .mobile-nav-item i {
+      font-size: 1.3rem;
+    }
+
+    .mobile-menu-divider {
+      height: 2px;
+      background: var(--black-light);
+      margin: 20px 0;
+    }
+
+    .mobile-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(0,0,0,0.7);
+      z-index: 1999;
+    }
+
+    .mobile-overlay.active {
+      display: block;
+    }
+
+    /* Premium Footer */
+    .premium-footer {
+      background: var(--black-primary);
+      color: var(--white);
+      padding: 80px 30px 30px;
+      margin-top: 100px;
+      border-top: 5px solid var(--orange-primary);
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand {
+      max-width: 350px;
+    }
+
+    .footer-brand h3 {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+      color: var(--orange-primary);
+    }
+
+    .footer-brand p {
+      color: #999;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-link {
+      width: 45px;
+      height: 45px;
+      background: var(--black-light);
+      border: 2px solid var(--orange-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--orange-primary);
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      background: var(--orange-primary);
+      color: var(--white);
+      transform: translateY(-5px);
+    }
+
+    .footer-section h4 {
+      margin-bottom: 25px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--orange-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 15px;
+    }
+
+    .footer-links a {
+      color: #999;
+      text-decoration: none;
+      transition: all 0.3s;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links a:hover {
+      color: var(--orange-primary);
+      padding-left: 10px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 40px;
+      border-top: 2px solid var(--black-light);
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .footer-bottom span {
+      color: var(--orange-primary);
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .premium-nav {
+        display: none;
+      }
+
+      .mobile-toggle-premium {
+        display: block;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .logo-text {
+        font-size: 1.5rem;
+      }
+
+      .logo-img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .header-container {
+        padding: 0 20px;
+      }
+
+      .btn-premium-login {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+      }
+
+      .user-btn-premium {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
 </head>
 
+<body>
 
-<body class="index-page">
+<!-- Mobile Overlay -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
 
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
-  
-      <a href="{% url 'home' %}" class="logo d-flex align-items-center me-auto text-decoration-none">
-        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSr_FmkQsUEg2fuM60WF7mQNn5BYf552AfdPVLDdZW6IUqA1hxJqQ3DgfnEtzp2m1OcL2ZJI0IvAZoH5_pZsw4LdMqSaccKqP_JVK1Ep1g6i_SqUsEfl3g7pZtJ7pDf1c3Yo__SR_y5PN0IQYRB0uwE6dbSTBJd_1WLWqYlMjNEHglXrWVzZTjRH_0uys/s320/ChatGPT%20Image%20Apr%2016,%202025,%2011_00_02%20AM.png" 
-             alt="Ahiolu Logo" class="ahiolu-logo me-2">
-        <h5 class="sitename m-0">
-          <span class="g">Ahi</span><span class="highlight">olu</span>
-        </h5>
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-header">
+    <h3>Menu</h3>
+    <button class="mobile-menu-close" id="closeMobileMenu">
+      <i class="bi bi-x"></i>
+    </button>
+  </div>
+  <div class="mobile-menu-content">
+    <a href="{% url 'home' %}" class="mobile-nav-item {% if request.path == '/' %}active{% endif %}">
+      <i class="bi bi-house-door"></i>
+      Home
+    </a>
+    <a href="{% url 'product_list' %}" class="mobile-nav-item {% if 'products' in request.path %}active{% endif %}">
+      <i class="bi bi-bag"></i>
+      Shop Products
+    </a>
+    <a href="{% url 'service_list' %}" class="mobile-nav-item {% if 'services' in request.path %}active{% endif %}">
+      <i class="bi bi-briefcase"></i>
+      Book Services
+    </a>
+    <a href="{% url 'about' %}" class="mobile-nav-item {% if 'about' in request.path %}active{% endif %}">
+      <i class="bi bi-info-circle"></i>
+      About Us
+    </a>
+    
+    <div class="mobile-menu-divider"></div>
+    
+    {% if user.is_authenticated %}
+      <a href="{% url 'user_dashboard' %}" class="mobile-nav-item">
+        <i class="bi bi-speedometer2"></i>
+        Dashboard
       </a>
-      
-      <style>
-        .ahiolu-logo {
-          height: 40px;
-          width: 40px;
-          object-fit: cover;
-          border-radius: 10px;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-      
-        .ahiolu-logo:hover {
-          transform: scale(1.05);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-      
-        .sitename {
-          font-size: 1.5rem;
-          font-weight: 900;
-          font-family: 'Orbitron', sans-serif;
-          letter-spacing: 1.5px;
-          display: flex;
-          align-items: center;
-          gap: 0.2rem;
-          user-select: none;
-          text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
-        }
-      
-        .sitename .g {
-          background: #ff4a17;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          font-size: 1.5rem;
-          animation: shine 4s infinite linear;
-        }
-      
-        .sitename .highlight {
-          color: #f4f4f4;
-          position: relative;
-        }
-      
-        .sitename .highlight::after {
-          content: '';
-          position: absolute;
-          left: 0;
-          bottom: -4px;
-          width: 100%;
-          height: 3px;
-          background: #ff4a17;
-          opacity: 0.7;
-          border-radius: 4px;
-        }
-      
-        @keyframes shine {
-          0% { filter: brightness(1); }
-          50% { filter: brightness(1.5); }
-          100% { filter: brightness(1); }
-        }
-      </style>
-      
-      
+      <a href="{% url 'logout' %}" class="mobile-nav-item">
+        <i class="bi bi-box-arrow-right"></i>
+        Logout
+      </a>
+    {% else %}
+      <a href="{% url 'login' %}" class="mobile-nav-item">
+        <i class="bi bi-box-arrow-in-right"></i>
+        Login
+      </a>
+      <a href="{% url 'register' %}" class="mobile-nav-item">
+        <i class="bi bi-person-plus"></i>
+        Register
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Premium Header -->
+<header class="premium-header">
+  <div class="header-top">
+    ✨ Welcome to Ahiolu - Your Trusted Marketplace
+  </div>
   
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="{% url 'home' %}" class="active">Home
-          </a></li>
-          <li><a href="{% url 'about' %}">About</a></li>
-          <li><a href="{% url 'service_list' %}">Book Services</a></li>
-          <li><a href="{% url 'product_list' %}">Shop Products</a></li>
-          <li><a href="mailto:engnrgeorgeiyke@gmail.com">Support</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+  <div class="header-main">
+    <div class="header-container">
+      <a href="{% url 'home' %}" class="logo-section">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSr_FmkQsUEg2fuM60WF7mQNn5BYf552AfdPVLDdZW6IUqA1hxJqQ3DgfnEtzp2m1OcL2ZJI0IvAZoH5_pZsw4LdMqSaccKqP_JVK1Ep1g6i_SqUsEfl3g7pZtJ7pDf1c3Yo__SR_y5PN0IQYRB0uwE6dbSTBJd_1WLWqYlMjNEHglXrWVzZTjRH_0uys/s320/ChatGPT%20Image%20Apr%2016,%202025,%2011_00_02%20AM.png" 
+             alt="Ahiolu" 
+             class="logo-img">
+        <span class="logo-text">Ahi<span>olu</span></span>
+      </a>
+
+      <nav class="premium-nav">
+        <a href="{% url 'home' %}" class="nav-item {% if request.path == '/' %}active{% endif %}">
+          Home
+        </a>
+        <a href="{% url 'product_list' %}" class="nav-item {% if 'products' in request.path %}active{% endif %}">
+          Shop Products
+        </a>
+        <a href="{% url 'service_list' %}" class="nav-item {% if 'services' in request.path %}active{% endif %}">
+          Book Services
+        </a>
+        <a href="{% url 'about' %}" class="nav-item {% if 'about' in request.path %}active{% endif %}">
+          About Us
+        </a>
       </nav>
 
-      {% if user.is_authenticated %}
-      <!-- Dropdown Button -->
-      <div class="dropdown">
-        <a class="cta-btn dropdown-toggle" href="#" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-            <g fill="none" stroke="currentColor" stroke-dasharray="28" stroke-dashoffset="28" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-              <path d="M4 21v-1c0 -3.31 2.69 -6 6 -6h4c3.31 0 6 2.69 6 6v1">
-                <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.4s" values="28;0"/>
-              </path>
-              <path d="M12 11c-2.21 0 -4 -1.79 -4 -4c0 -2.21 1.79 -4 4 -4c2.21 0 4 1.79 4 4c0 2.21 -1.79 4 -4 4Z">
-                <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.4s" dur="0.4s" values="28;0"/>
-              </path>
-            </g>
-          </svg>
-        </a>
-      
-        <!-- Dropdown Menu -->
-        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-          <li><a class="dropdown-item" href="{% url 'user_dashboard' %}"><i class="bi bi-person-lines-fill mx-2"></i>Dashboard</a></li>
-          <hr>
-          <li><a class="dropdown-item" href="{% url 'logout' %}"><i class="bi bi-door-open-fill mx-2"></i>Logout</a></li>
-        </ul>
+      <div class="user-actions">
+        {% if user.is_authenticated %}
+          <div class="user-dropdown-premium">
+            <button class="user-btn-premium">
+              <i class="bi bi-person-circle"></i>
+              My Account
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="dropdown-menu-premium">
+              <a href="{% url 'user_dashboard' %}" class="dropdown-item-premium">
+                <i class="bi bi-speedometer2"></i>
+                Dashboard
+              </a>
+              <div class="dropdown-divider-premium"></div>
+              <a href="{% url 'logout' %}" class="dropdown-item-premium">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+              </a>
+            </div>
+          </div>
+        {% else %}
+          <a href="{% url 'login' %}" class="btn-premium-login">
+            <i class="bi bi-box-arrow-in-right"></i>
+            Login
+          </a>
+        {% endif %}
+        
+        <button class="mobile-toggle-premium" id="openMobileMenu">
+          <i class="bi bi-list"></i>
+        </button>
       </div>
-    {% else %}
-      <a class="cta-btn" href="{% url 'login' %}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M15 14c-2.67 0-8 1.33-8 4v2h16v-2c0-2.67-5.33-4-8-4m-9-4V7H4v3H1v2h3v3h2v-3h3v-2m6 2a4 4 0 0 0 4-4a4 4 0 0 0-4-4a4 4 0 0 0-4 4a4 4 0 0 0 4 4 mx-2"/></svg>LOGIn</a>
-    {% endif %}
-    
-
-
-    <style>
-      /* Dropdown container */
-      .dropdown {
-        position: relative;
-        display: inline-block;
-      }
-    
-      /* Main Button Styling */
-      .cta-btn {
-        /* background-color: #007bff; */
-        color: white;
-        padding: 10px 20px;
-        border-radius: 5px;
-        text-decoration: none;
-        font-size: 14px;
-        display: inline-block;
-        transition: background-color 0.3s ease;
-      }
-    
-
-      /* Dropdown icon (SVG) */
-      .dropdown-toggle {
-        display: inline-block;
-        cursor: pointer;
-      }
-    
-      /* Dropdown Menu Styling */
-      .dropdown-menu {
-        display: none;
-        position: absolute;
-        background-color: #fff;
-        border-radius: 4px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        padding: 0;
-        min-width: 160px;
-        list-style: none;
-        z-index: 1000;
-      }
-    
-      /* Dropdown Item Styling */
-      .dropdown-item {
-        padding: 10px;
-        text-decoration: none;
-        color: #333;
-        display: block;
-        font-size: 14px;
-      }
-    
-      /* Hover effect for dropdown items */
-      .dropdown-item:hover {
-        background-color: #f1f1f1;
-      }
-    
-      /* Show the dropdown menu when hovering over the parent */
-      .dropdown:hover .dropdown-menu {
-        display: block;
-      }
-    </style>
-  
     </div>
-  </header>
-  
+  </div>
+</header>
 
-<main class="main">
-    {% block content %}
-    {% endblock %}
+<main>
+  {% block content %}
+  {% endblock %}
 </main>
 
-  <footer id="footer" class="footer dark-background">
-
-    <div class="container footer-top">
-      <div class="row gy-4">
-        
-  
-        <!-- Useful Links -->
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Useful Links</h4>
-          <ul>
-            <li><i class="bi bi-chevron-right"></i> <a href="{% url 'home' %}">Home</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="{% url 'about' %}">About Us</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="{% url 'service_list' %}">Book Services</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="{% url 'product_list' %}">Shop Products</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="{% url 'privacy_policy' %}">Privacy Policy</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="{% url 'terms_and_conditions' %}">Terms and Conditions</a></li>
-          </ul>
+<!-- Premium Footer -->
+<footer class="premium-footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Ahiolu</h3>
+        <p>Your one-stop marketplace for premium products and trusted professional services across Nigeria. Shop smart, connect with experts.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
         </div>
       </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="{% url 'home' %}"><i class="bi bi-chevron-right"></i> Home</a></li>
+          <li><a href="{% url 'product_list' %}"><i class="bi bi-chevron-right"></i> Products</a></li>
+          <li><a href="{% url 'service_list' %}"><i class="bi bi-chevron-right"></i> Services</a></li>
+          <li><a href="{% url 'about' %}"><i class="bi bi-chevron-right"></i> About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Legal</h4>
+        <ul class="footer-links">
+          <li><a href="{% url 'privacy_policy' %}"><i class="bi bi-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="{% url 'terms_and_conditions' %}"><i class="bi bi-chevron-right"></i> Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:engnrgeorgeiyke@gmail.com"><i class="bi bi-chevron-right"></i> Contact Us</a></li>
+          <li><a href="mailto:engnrgeorgeiyke@gmail.com"><i class="bi bi-chevron-right"></i> Help Center</a></li>
+        </ul>
+      </div>
     </div>
-  
-    <!-- Copyright Section -->
-    <div class="container copyright text-center mt-4">
-      <p><strong class="px-1 sitename" style="margin-left: 40%;">Ahiolu</strong></p>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 <span>Ahiolu</span>. All Rights Reserved. Made with ❤️ in Nigeria</p>
     </div>
-  
-  </footer>
-  
+  </div>
+</footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+<!-- Mobile Menu Script -->
+<script>
+  const openBtn = document.getElementById('openMobileMenu');
+  const closeBtn = document.getElementById('closeMobileMenu');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileOverlay = document.getElementById('mobileOverlay');
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
+  function openMenu() {
+    mobileMenu.classList.add('active');
+    mobileOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
 
-  <!-- Vendor JS Files -->
-  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
-  <script src="{% static 'assets/vendor/php-email-form/validate.js' %}"></script>
-  <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
-  <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
-  <script src="{% static 'assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
-  <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
-  <script src="{% static 'assets/vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
-  <script src="{% static 'assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  function closeMenu() {
+    mobileMenu.classList.remove('active');
+    mobileOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
 
-  <!-- Main JS File -->
-  <script src="{% static 'assets/js/main.js' %}"></script>
+  openBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  mobileOverlay.addEventListener('click', closeMenu);
+
+  // Close menu when clicking a link
+  document.querySelectorAll('.mobile-nav-item').forEach(item => {
+    item.addEventListener('click', closeMenu);
+  });
+</script>
+
+<!-- Vendor JS Files -->
+<script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'assets/js/main.js' %}"></script>
 
 </body>
-
 </html>

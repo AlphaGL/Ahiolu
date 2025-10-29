@@ -1,164 +1,742 @@
 {% extends 'main/base.html' %}
 {% load static %}
-
 {% block title %}User Dashboard{% endblock %}
-
 {% block content %}
-<main class="main">
 
-  <!-- Page Title -->
-  <div class="page-title dark-background" style="background-image: url({% static 'assets/img/page-title-bg.webp' %});">
-    <div class="container position-relative py-5">
-      <h1 class="text-white fw-bold">User Dashboard</h1>
-      <nav class="breadcrumbs">
-        <ol class="breadcrumb bg-transparent p-0 mb-0">
-          <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
-          <li class="breadcrumb-item active text-white">Dashboard</li>
-        </ol>
-      </nav>
+<main class="main">
+  <!-- Hero Section -->
+  <section class="dashboard-hero">
+    <div class="container">
+      <h1 class="hero-title">
+        <i class="bi bi-speedometer2"></i> Dashboard
+      </h1>
+      <p class="hero-subtitle">Manage your products and services</p>
     </div>
-  </div>
+  </section>
 
   <!-- Dashboard Content -->
-  <div class="container py-5">
-    <div class="row">
+  <section class="dashboard-section">
+    <div class="container">
+      <div class="dashboard-grid">
+        
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+          <div class="profile-card">
+            <div class="profile-avatar">
+              {% if user.profile.url %}
+                <img src="{{ user.profile.url }}" alt="Profile">
+              {% else %}
+                <i class="bi bi-person-circle"></i>
+              {% endif %}
+            </div>
+            <h3 class="profile-name">{{ user.get_full_name|default:user.username }}</h3>
+            <p class="profile-email">{{ user.email }}</p>
+            
+            <div class="quick-actions">
+              <a href="{% url 'product_create' %}" class="action-btn product-btn">
+                <i class="bi bi-plus-circle"></i>
+                Add Product
+              </a>
+              <a href="{% url 'service_create' %}" class="action-btn service-btn">
+                <i class="bi bi-plus-circle"></i>
+                Add Service
+              </a>
+            </div>
 
-      <!-- Sidebar -->
-      <div class="col-lg-3 mb-4">
-        <div class="card shadow-lg border-0 text-center p-4 rounded-4">
-          {% if user.profile.image %}
-            <img src="{{ user.profile.url }}" class="rounded-circle shadow mb-3 border" style="width: 100px; height: 100px; object-fit: cover;" alt="User Image">
-          {% else %}
-            <img src="{% static 'assets/img/default-profile.png' %}" class="rounded-circle shadow mb-3 border" style="width: 100px; height: 100px; object-fit: cover;" alt="Default Image">
-          {% endif %}
-          <h5 class="fw-bold">{{ user.get_full_name|default:user.username }}</h5>
-          <p class="text-muted small">{{ user.email }}</p>
-          <hr>
-          <a href="{% url 'product_create' %}" class="btn btn-outline-primary w-100 mb-2">+ New Product</a>
-          <a href="{% url 'service_create' %}" class="btn btn-outline-success w-100 mb-2">+ New Service</a>
-          <hr>
-          <div class="d-flex justify-content-between small">
-            <a href="{% url 'user-update' %}">Edit Profile</a>
-            <a href="{% url 'user-delete' %}" class="text-danger">Delete Account</a>
+            <div class="profile-actions">
+              <a href="{% url 'user-update' %}" class="profile-link">
+                <i class="bi bi-pencil"></i> Edit Profile
+              </a>
+              <a href="{% url 'user-delete' %}" class="profile-link danger">
+                <i class="bi bi-trash"></i> Delete Account
+              </a>
+            </div>
           </div>
-        </div>
-      </div>
+        </aside>
 
-      <!-- Main Content -->
-      <div class="col-lg-9">
+        <!-- Main Content -->
+        <div class="dashboard-main">
+          
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon product-color">
+                <i class="bi bi-box-seam"></i>
+              </div>
+              <div class="stat-info">
+                <h4>{{ products.count }}</h4>
+                <p>Total Products</p>
+              </div>
+            </div>
 
-        <!-- Section Title -->
-        <div class="text-center mb-5" data-aos="fade-up">
-          <h2 class="fw-bold">Your Products and Services</h2>
-        </div>
+            <div class="stat-card">
+              <div class="stat-icon service-color">
+                <i class="bi bi-briefcase"></i>
+              </div>
+              <div class="stat-info">
+                <h4>{{ services.count }}</h4>
+                <p>Total Services</p>
+              </div>
+            </div>
 
-        <!-- Tabs -->
-        <div class="text-center mb-4">
-          <button class="btn btn-outline-primary mx-2" id="showProductsBtn" onclick="toggleTab('products')">Products</button>
-          <button class="btn btn-outline-success mx-2" id="showServicesBtn" onclick="toggleTab('services')">Services</button>
-        </div>
-
-        <!-- Products -->
-        <div id="productsSection" class="row g-4">
-          <h4 class="mb-3 text-primary">Products</h4>
-          {% for product in products %}
-          <div class="col-md-4">
-            <div class="card h-100 shadow-sm border-0 rounded-4 hover-shadow">
-              <img src="{{ product.product_image.url }}" class="card-img-top rounded-top-4" alt="{{ product.product_name }}" style="height: 180px; object-fit: cover;">
-              <div class="card-body d-flex flex-column">
-                <h5 class="fw-bold">{{ product.product_name }}</h5>
-                <p class="text-muted small">{{ product.product_description|truncatewords:10 }}</p>
-                <div class="mt-auto d-flex justify-content-between">
-                  <a href="{% url 'product_update' product.id %}" class="btn btn-sm btn-warning">Edit</a>
-                  <a href="{% url 'product_delete' product.id %}" class="btn btn-sm btn-danger">Delete</a>
-                </div>
+            <div class="stat-card">
+              <div class="stat-icon promoted-color">
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <div class="stat-info">
+                <h4>{{ promoted_products.count|add:promoted_services.count }}</h4>
+                <p>Promoted Items</p>
               </div>
             </div>
           </div>
-          {% empty %}
-          <p>No products posted yet.</p>
-          {% endfor %}
 
-          <!-- Promoted Products -->
-          <h4 class="mb-3 mt-5 text-warning">Promoted Products</h4>
-          {% for product in promoted_products %}
-          <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm rounded-4 border border-warning">
-              <img src="{{ product.product_image.url }}" class="card-img-top rounded-top-4" style="height: 180px; object-fit: cover;" alt="{{ product.product_name }}">
-              <div class="card-body d-flex flex-column">
-                <h5 class="fw-bold text-warning">{{ product.product_name }}</h5>
-                <p class="text-muted small">{{ product.product_description|truncatewords:10 }}</p>
-                <div class="mt-auto d-flex justify-content-between">
-                  <a href="{% url 'product_update' product.id %}" class="btn btn-sm btn-warning">Edit</a>
-                  <a href="{% url 'product_delete' product.id %}" class="btn btn-sm btn-danger">Delete</a>
-                </div>
-              </div>
-            </div>
+          <!-- Tab Navigation -->
+          <div class="tab-navigation">
+            <button class="tab-btn active" data-tab="products">
+              <i class="bi bi-box-seam"></i> Products
+            </button>
+            <button class="tab-btn" data-tab="services">
+              <i class="bi bi-briefcase"></i> Services
+            </button>
           </div>
-          {% empty %}
-          <p>No promoted products posted yet.</p>
-          {% endfor %}
+
+          <!-- Products Tab -->
+          <div class="tab-content active" id="products-tab">
+            <div class="section-header">
+              <h2><i class="bi bi-box-seam"></i> Your Products</h2>
+            </div>
+
+            {% if products %}
+              <div class="items-grid">
+                {% for product in products %}
+                  <div class="item-card {% if product.is_promoted %}promoted{% endif %}">
+                    <div class="item-image">
+                      <img src="{{ product.product_image.url }}" alt="{{ product.product_name }}">
+                      {% if product.is_promoted %}
+                        <span class="promoted-badge">
+                          <i class="bi bi-star-fill"></i> Featured
+                        </span>
+                      {% endif %}
+                      <span class="status-badge {{ product.product_status }}">
+                        {{ product.product_status|title }}
+                      </span>
+                    </div>
+                    <div class="item-body">
+                      <h3>{{ product.product_name }}</h3>
+                      <p>{{ product.product_description|truncatewords:12 }}</p>
+                      <div class="item-meta">
+                        <span class="price">₦{{ product.product_price }}</span>
+                        <span class="location">
+                          <i class="bi bi-geo-alt"></i> {{ product.product_city }}
+                        </span>
+                      </div>
+                      <div class="item-actions">
+                        <a href="{% url 'product_detail' product.id %}" class="btn-view">
+                          <i class="bi bi-eye"></i> View
+                        </a>
+                        <a href="{% url 'product_update' product.id %}" class="btn-edit">
+                          <i class="bi bi-pencil"></i> Edit
+                        </a>
+                        <a href="{% url 'product_delete' product.id %}" class="btn-delete">
+                          <i class="bi bi-trash"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="empty-state">
+                <i class="bi bi-box-seam"></i>
+                <h3>No Products Yet</h3>
+                <p>Start by adding your first product</p>
+                <a href="{% url 'product_create' %}" class="btn-primary">
+                  <i class="bi bi-plus-circle"></i> Add Product
+                </a>
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Services Tab -->
+          <div class="tab-content" id="services-tab">
+            <div class="section-header">
+              <h2><i class="bi bi-briefcase"></i> Your Services</h2>
+            </div>
+
+            {% if services %}
+              <div class="items-grid">
+                {% for service in services %}
+                  <div class="item-card {% if service.is_promoted %}promoted{% endif %}">
+                    <div class="item-image">
+                      <img src="{{ service.service_image.url }}" alt="{{ service.service_name }}">
+                      {% if service.is_promoted %}
+                        <span class="promoted-badge">
+                          <i class="bi bi-star-fill"></i> Featured
+                        </span>
+                      {% endif %}
+                      <span class="status-badge {{ service.service_status }}">
+                        {{ service.service_status|title }}
+                      </span>
+                    </div>
+                    <div class="item-body">
+                      <h3>{{ service.service_name }}</h3>
+                      <p>{{ service.service_description|truncatewords:12 }}</p>
+                      <div class="item-meta">
+                        <span class="provider">
+                          <i class="bi bi-person"></i> {{ service.service_provider_name }}
+                        </span>
+                        <span class="location">
+                          <i class="bi bi-geo-alt"></i> {{ service.service_city }}
+                        </span>
+                      </div>
+                      <div class="item-actions">
+                        <a href="{% url 'service_detail' service.id %}" class="btn-view">
+                          <i class="bi bi-eye"></i> View
+                        </a>
+                        <a href="{% url 'service_update' service.id %}" class="btn-edit">
+                          <i class="bi bi-pencil"></i> Edit
+                        </a>
+                        <a href="{% url 'service_delete' service.id %}" class="btn-delete">
+                          <i class="bi bi-trash"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="empty-state">
+                <i class="bi bi-briefcase"></i>
+                <h3>No Services Yet</h3>
+                <p>Start by adding your first service</p>
+                <a href="{% url 'service_create' %}" class="btn-primary">
+                  <i class="bi bi-plus-circle"></i> Add Service
+                </a>
+              </div>
+            {% endif %}
+          </div>
+
         </div>
-
-        <!-- Services -->
-        <div id="servicesSection" class="row g-4" style="display: none;">
-          <h4 class="mb-3 text-success">Services</h4>
-          {% for service in services %}
-          <div class="col-md-4">
-            <div class="card h-100 shadow-sm border-0 rounded-4">
-              <img src="{{ service.service_image.url }}" class="card-img-top rounded-top-4" alt="{{ service.service_name }}" style="height: 180px; object-fit: cover;">
-              <div class="card-body d-flex flex-column">
-                <h5 class="fw-bold">{{ service.service_name }}</h5>
-                <p class="text-muted small">{{ service.service_description|truncatewords:10 }}</p>
-                <div class="mt-auto d-flex justify-content-between">
-                  <a href="{% url 'service_update' service.id %}" class="btn btn-sm btn-warning">Edit</a>
-                  <a href="{% url 'service_delete' service.id %}" class="btn btn-sm btn-danger">Delete</a>
-                </div>
-              </div>
-            </div>
-          </div>
-          {% empty %}
-          <p>No services posted yet.</p>
-          {% endfor %}
-
-          <!-- Promoted Services -->
-          <h4 class="mb-3 mt-5 text-warning">Promoted Services</h4>
-          {% for service in promoted_services %}
-          <div class="col-md-4">
-            <div class="card h-100 shadow-sm border border-warning rounded-4">
-              <img src="{{ service.service_image.url }}" class="card-img-top rounded-top-4" alt="{{ service.service_name }}" style="height: 180px; object-fit: cover;">
-              <div class="card-body d-flex flex-column">
-                <h5 class="fw-bold text-warning">{{ service.service_name }}</h5>
-                <p class="text-muted small">{{ service.service_description|truncatewords:10 }}</p>
-                <div class="mt-auto d-flex justify-content-between">
-                  <a href="{% url 'service_update' service.id %}" class="btn btn-sm btn-warning">Edit</a>
-                  <a href="{% url 'service_delete' service.id %}" class="btn btn-sm btn-danger">Delete</a>
-                </div>
-              </div>
-            </div>
-          </div>
-          {% empty %}
-          <p>No promoted services posted yet.</p>
-          {% endfor %}
-        </div>
-
       </div>
     </div>
-  </div>
+  </section>
 </main>
 
-<!-- Toggle Tabs Script -->
-<script>
-  function toggleTab(tab) {
-    const products = document.getElementById('productsSection');
-    const services = document.getElementById('servicesSection');
-    if (tab === 'products') {
-      products.style.display = 'flex';
-      services.style.display = 'none';
-    } else {
-      services.style.display = 'flex';
-      products.style.display = 'none';
-    }
+<style>
+.dashboard-hero {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  padding: 60px 20px;
+  text-align: center;
+  color: white;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.95;
+}
+
+.dashboard-section {
+  padding: 60px 20px;
+  background: #f8f9fa;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.dashboard-sidebar {
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
+
+.profile-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #ff6b35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-avatar i {
+  font-size: 4rem;
+  color: white;
+}
+
+.profile-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 5px;
+}
+
+.profile-email {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.action-btn {
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s;
+}
+
+.product-btn {
+  background: #ff6b35;
+  color: white;
+}
+
+.product-btn:hover {
+  background: #e85a28;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+}
+
+.service-btn {
+  background: #10b981;
+  color: white;
+}
+
+.service-btn:hover {
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+
+.profile-actions {
+  padding-top: 25px;
+  border-top: 2px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.profile-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #666;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.profile-link:hover {
+  color: #ff6b35;
+  transform: translateX(5px);
+}
+
+.profile-link.danger:hover {
+  color: #dc3545;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: white;
+}
+
+.product-color {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+}
+
+.service-color {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.promoted-color {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+}
+
+.stat-info h4 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #000;
+  margin: 0;
+}
+
+.stat-info p {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0;
+}
+
+.tab-navigation {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.tab-btn {
+  padding: 12px 30px;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 50px;
+  font-weight: 700;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-btn:hover {
+  border-color: #ff6b35;
+  color: #ff6b35;
+}
+
+.tab-btn.active {
+  background: #ff6b35;
+  border-color: #ff6b35;
+  color: white;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.section-header {
+  margin-bottom: 30px;
+}
+
+.section-header h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.item-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.item-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.item-card.promoted {
+  border: 3px solid #fbbf24;
+}
+
+.item-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.promoted-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #fbbf24;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-badge.published {
+  background: #10b981;
+  color: white;
+}
+
+.status-badge.pending {
+  background: #f59e0b;
+  color: white;
+}
+
+.item-body {
+  padding: 20px;
+}
+
+.item-body h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+.item-body p {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.item-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.item-meta span {
+  font-size: 0.85rem;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.price {
+  font-weight: 800;
+  color: #ff6b35;
+  font-size: 1.1rem !important;
+}
+
+.item-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+
+.btn-view, .btn-edit, .btn-delete {
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s;
+}
+
+.btn-view {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.btn-view:hover {
+  background: #e0e0e0;
+  color: #000;
+}
+
+.btn-edit {
+  background: #fff4f0;
+  color: #ff6b35;
+}
+
+.btn-edit:hover {
+  background: #ff6b35;
+  color: white;
+}
+
+.btn-delete {
+  background: #fee;
+  color: #dc3545;
+  padding: 8px 12px;
+}
+
+.btn-delete:hover {
+  background: #dc3545;
+  color: white;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 20px;
+}
+
+.empty-state i {
+  font-size: 5rem;
+  color: #e0e0e0;
+  margin-bottom: 20px;
+}
+
+.empty-state h3 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 35px;
+  background: #ff6b35;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  background: #e85a28;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+  color: white;
+}
+
+@media (max-width: 992px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
   }
+  
+  .dashboard-sidebar {
+    position: static;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 1.8rem;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .items-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .tab-navigation {
+    flex-direction: column;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+  
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabName = btn.getAttribute('data-tab');
+      
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+      
+      btn.classList.add('active');
+      document.getElementById(tabName + '-tab').classList.add('active');
+    });
+  });
+});
 </script>
+
 {% endblock %}

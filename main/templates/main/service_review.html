@@ -1,50 +1,305 @@
 {% extends 'main/base.html' %}
 {% load static %}
-
-{% block title %}Service Reviews{% endblock %}
-
+{% block title %}{% if service.service_name %}{{ service.service_name }}{% else %}{{ service.product_name }}{% endif %} Reviews{% endblock %}
 {% block content %}
 
-  <!-- Page Title -->
-  <div class="page-title dark-background" data-aos="fade" style="background-image: url({% static 'assets/img/page-title-bg.webp' %});">
-    <div class="container position-relative">
-      <br><br><br>
-      <h1 class="text-white">Service Reviews</h1>
-      <p class="text-light">Read what others are saying about this service.</p>
-      <nav class="breadcrumbs">
-        <ol>
-          <li><a href="{% url 'home' %}" class="text-white">Home</a></li>
-          <!-- <li><a href="{% url 'service_detail' service.id %}" class="text-white">Service Detail</a></li> -->
-          <li class="current text-white">Reviews</li>
-        </ol>
-      </nav>
-    </div>
-  </div><!-- End Page Title -->
-
-  <!-- Service Reviews -->
-  <section id="service-reviews" class="service-reviews section py-5 bg-light">
+<main class="main">
+  <!-- Hero Section -->
+  <section class="reviews-hero">
     <div class="container">
-      <h3 class="text-center mb-5">All Reviews</h3>
-
-      {% if reviews %}
-        <div class="reviews-list">
-          {% for review in reviews %}
-            <div class="review card shadow-sm mb-4">
-              <div class="card-header d-flex justify-content-between align-items-center bg-primary text-white">
-                <strong>{{ review.user_name }}</strong>
-                <span class="text-light">{{ review.created_at|date:"F d, Y" }}</span>
-              </div>
-              <div class="card-body">
-                <p class="review-text">{{ review.review }}</p>
-                <p class="mb-0"><strong>Rating:</strong> <span class="text-warning">{{ review.rating }}⭐</span></p>
-              </div>
-            </div>
-          {% endfor %}
-        </div>
-      {% else %}
-        <p class="text-center text-muted">No reviews yet. Be the first to review this service!</p>
-      {% endif %}
+      <h1 class="hero-title">
+        <i class="bi bi-chat-square-text"></i> Customer Reviews
+      </h1>
+      <p class="hero-subtitle">See what others are saying about {% if service.service_name %}this service{% else %}this product{% endif %}</p>
     </div>
   </section>
+
+  <!-- Reviews Section -->
+  <section class="reviews-section">
+    <div class="container">
+      <div class="reviews-wrapper">
+        {% if reviews %}
+          <div class="reviews-header">
+            <h2>All Reviews ({{ reviews|length }})</h2>
+            <p>Based on customer experiences</p>
+          </div>
+
+          <div class="reviews-list">
+            {% for review in reviews %}
+              <div class="review-card">
+                <div class="review-header">
+                  <div class="reviewer-info">
+                    <div class="reviewer-avatar">
+                      <i class="bi bi-person-circle"></i>
+                    </div>
+                    <div class="reviewer-details">
+                      <h3 class="reviewer-name">{{ review.user_name }}</h3>
+                      <div class="review-date">
+                        <i class="bi bi-calendar3"></i>
+                        {{ review.created_at|date:"F d, Y" }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="review-rating">
+                    <div class="stars">
+                      {% with rating=review.rating|floatformat:0|add:"0" %}
+                        {% for i in "12345" %}
+                          {% if forloop.counter <= rating %}
+                            <i class="bi bi-star-fill"></i>
+                          {% else %}
+                            <i class="bi bi-star"></i>
+                          {% endif %}
+                        {% endfor %}
+                      {% endwith %}
+                    </div>
+                    <span class="rating-number">{{ review.rating }}</span>
+                  </div>
+                </div>
+                
+                {% if review.review %}
+                  <div class="review-text">
+                    <p>{{ review.review }}</p>
+                  </div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="no-reviews">
+            <div class="no-reviews-icon">
+              <i class="bi bi-chat-dots"></i>
+            </div>
+            <h2>No Reviews Yet</h2>
+            <p>Be the first to share your experience with {% if service.service_name %}this service{% else %}this product{% endif %}!</p>
+            <a href="{% if service.service_name %}{% url 'service_rate' service.id %}{% else %}{% url 'product_rate' service.id %}{% endif %}" class="btn-write-review">
+              <i class="bi bi-pencil-square"></i>
+              Write a Review
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+.reviews-hero {
+  background: linear-gradient(135deg, #000 0%, #333 100%);
+  padding: 60px 20px;
+  text-align: center;
+  color: white;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.95;
+}
+
+.reviews-section {
+  padding: 60px 20px;
+  background: #f8f9fa;
+}
+
+.reviews-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.reviews-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.reviews-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+.reviews-header p {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.review-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.reviewer-info {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.reviewer-avatar {
+  font-size: 3rem;
+  color: #ff6b35;
+  line-height: 1;
+}
+
+.reviewer-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.reviewer-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+}
+
+.review-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #999;
+}
+
+.review-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.stars {
+  display: flex;
+  gap: 5px;
+  font-size: 1.3rem;
+  color: #fbbf24;
+}
+
+.stars i.bi-star {
+  color: #e0e0e0;
+}
+
+.rating-number {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #000;
+}
+
+.review-text {
+  padding-top: 20px;
+  border-top: 2px solid #f0f0f0;
+}
+
+.review-text p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #555;
+  margin: 0;
+}
+
+.no-reviews {
+  text-align: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 20px;
+}
+
+.no-reviews-icon {
+  font-size: 6rem;
+  color: #e0e0e0;
+  margin-bottom: 25px;
+}
+
+.no-reviews h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 15px;
+}
+
+.no-reviews p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.btn-write-review {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 40px;
+  background: #ff6b35;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  transition: all 0.3s;
+}
+
+.btn-write-review:hover {
+  background: #e85a28;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 1.8rem;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .review-card {
+    padding: 20px;
+  }
+  
+  .review-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .review-rating {
+    align-items: flex-start;
+  }
+  
+  .reviewer-avatar {
+    font-size: 2.5rem;
+  }
+}
+</style>
 
 {% endblock %}

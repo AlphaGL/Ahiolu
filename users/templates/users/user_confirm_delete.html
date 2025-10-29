@@ -1,80 +1,213 @@
+<!-- user_confirm_delete.html -->
 {% extends 'main/base.html' %}
 {% load static %}
 {% block title %}Delete Account{% endblock %}
 {% block content %}
-  <!-- Page Title -->
-  <div class="page-title dark-background" data-aos="fade" style="background-image: url({% static 'assets/img/page-title-bg.webp' %});">
-    <div class="container position-relative">
-      <br><br><br>
-      <h1>Delete Account</h1>
-      <nav class="breadcrumbs">
-        <ol>
-          <li><a href="{% url 'home' %}">Home</a></li>
-          <li class="current">Delete Account</li>
-        </ol>
-      </nav>
-    </div>
-  </div><!-- End Page Title -->
 
-  <!-- Form Section -->
-  <section class="py-4">
+<main class="main">
+  <section class="delete-account-section">
     <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-7">
-          <div class="card shadow-sm border border-secondary">
-            <div class="card-header bg-secondary text-white text-center">
-              <h4 class="fw-semibold my-2">Are you sure you want to delete your account?</h4>
-            </div>
-            <div class="card-body px-4 py-4">
-                <form method="post">
-                    {% csrf_token %}
-                    <button class="btn btn-outline-success" type="submit">Confirm Delete</button>
-                    <a class="btn btn-outline-secondary"  href="{% url 'user_dashboard' %}">Cancel</a>
-                </form>
-            </div>
-          </div>
+      <div class="delete-card">
+        <div class="delete-icon">
+          <i class="bi bi-exclamation-triangle"></i>
         </div>
+        <h1 class="delete-title">Delete Your Account?</h1>
+        <p class="delete-warning">Are you absolutely sure you want to delete your account?</p>
+        <div class="warning-box">
+          <h4><i class="bi bi-info-circle"></i> This action will:</h4>
+          <ul>
+            <li>Permanently delete your account</li>
+            <li>Remove all your products and services</li>
+            <li>Delete all your reviews and ratings</li>
+            <li>Remove all your personal data</li>
+          </ul>
+          <p class="critical-warning">
+            <i class="bi bi-exclamation-octagon"></i>
+            <strong>This cannot be undone!</strong>
+          </p>
+        </div>
+        
+        <form method="post" class="delete-form">
+          {% csrf_token %}
+          <div class="form-actions">
+            <button type="submit" class="btn-delete">
+              <i class="bi bi-trash"></i>
+              Yes, Delete My Account
+            </button>
+            <a href="{% url 'user_dashboard' %}" class="btn-cancel">
+              <i class="bi bi-x-circle"></i>
+              No, Keep My Account
+            </a>
+          </div>
+        </form>
       </div>
     </div>
   </section>
 </main>
 
-<!-- Additional Styling -->
 <style>
-  /* Engineering-Styled Form */
-  .page-title {
-    border-bottom: 4px solid #888;
+.delete-account-section {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+}
+
+.delete-card {
+  background: white;
+  padding: 50px 40px;
+  border-radius: 20px;
+  max-width: 700px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.delete-icon {
+  font-size: 6rem;
+  color: #dc3545;
+  margin-bottom: 25px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.delete-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #000;
+  margin-bottom: 15px;
+}
+
+.delete-warning {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.warning-box {
+  background: #fff5f5;
+  border: 2px solid #dc3545;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.warning-box h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #dc3545;
+  margin-bottom: 15px;
+}
+
+.warning-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.warning-box li {
+  padding: 8px 0 8px 30px;
+  position: relative;
+  color: #666;
+}
+
+.warning-box li:before {
+  content: "×";
+  position: absolute;
+  left: 0;
+  color: #dc3545;
+  font-weight: 900;
+  font-size: 1.5rem;
+}
+
+.critical-warning {
+  background: #dc3545;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.critical-warning i {
+  font-size: 1.5rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-delete, .btn-cancel {
+  padding: 15px 35px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-delete {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+}
+
+.btn-cancel {
+  background: white;
+  color: #000;
+  border: 2px solid #000;
+}
+
+.btn-cancel:hover {
+  background: #000;
+  color: white;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .delete-card {
+    padding: 40px 25px;
   }
-  .form-label {
-    font-weight: 600;
-    color: #333;
+  
+  .delete-title {
+    font-size: 1.8rem;
   }
-  input, select, textarea {
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .btn-delete, .btn-cancel {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #888;
-    border-radius: 6px;
-    background-color: #f8f9fa;
+    justify-content: center;
   }
-  input:focus, select:focus, textarea:focus {
-    border-color: #555;
-    background-color: white;
-    outline: none;
-  }
-  .btn-dark {
-    background-color: #333;
-    border-radius: 5px;
-    font-weight: 600;
-  }
-  .btn-dark:hover {
-    background-color: #222;
-  }
-  .card {
-    border-radius: 8px;
-  }
-  .form-check-label {
-    font-weight: 600;
-  }
+}
 </style>
 
 {% endblock %}

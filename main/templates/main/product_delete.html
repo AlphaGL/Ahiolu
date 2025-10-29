@@ -4,33 +4,153 @@
 {% block content %}
 
 <main class="main">
-  <div class="page-title dark-background" data-aos="fade" style="background-image: url({% static 'assets/img/page-title-bg.webp' %});">
-    <div class="container position-relative">
-      <br><br><br>
-      <h1>Delete Product</h1>
-      <nav class="breadcrumbs">
-        <ol>
-          <li><a href="{% url 'home' %}">Home</a></li>
-          <li class="current">Delete Product</li>
-        </ol>
-      </nav>
-    </div>
-  </div>
-
-  <section class="starter-section section">
-    <div class="container section-title" data-aos="fade-up">
-      <h2>Are You Sure?</h2>
-      <p>Are you sure you want to delete <strong>{{ object.product_name }}</strong>? This action cannot be undone.</p>
-    </div>
-
-    <div class="container text-center" data-aos="fade-up">
-      <form method="post">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-danger">Delete Product</button>
-        <a href="{% url 'product_list' %}" class="btn btn-secondary">Cancel</a>
-      </form>
+  <section class="delete-section">
+    <div class="container">
+      <div class="delete-card">
+        <div class="delete-icon">
+          <i class="bi bi-exclamation-triangle"></i>
+        </div>
+        <h1 class="delete-title">Delete Product?</h1>
+        <p class="delete-warning">Are you sure you want to delete <strong>"{{ object.product_name }}"</strong>?</p>
+        <p class="delete-subtitle">This action cannot be undone and will permanently remove this product from the marketplace.</p>
+        
+        <form method="post" class="delete-form">
+          {% csrf_token %}
+          <div class="form-actions">
+            <button type="submit" class="btn-delete">
+              <i class="bi bi-trash"></i>
+              Yes, Delete Product
+            </button>
+            <a href="{% url 'product_list' %}" class="btn-cancel">
+              <i class="bi bi-x-circle"></i>
+              No, Keep It
+            </a>
+          </div>
+        </form>
+      </div>
     </div>
   </section>
 </main>
+
+<style>
+.delete-section {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+}
+
+.delete-card {
+  background: white;
+  padding: 50px 40px;
+  border-radius: 20px;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.delete-icon {
+  font-size: 5rem;
+  color: #dc3545;
+  margin-bottom: 25px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.delete-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #000;
+  margin-bottom: 20px;
+}
+
+.delete-warning {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.delete-warning strong {
+  color: #dc3545;
+  font-weight: 700;
+}
+
+.delete-subtitle {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-delete, .btn-cancel {
+  padding: 15px 35px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-delete {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+}
+
+.btn-cancel {
+  background: white;
+  color: #000;
+  border: 2px solid #000;
+}
+
+.btn-cancel:hover {
+  background: #000;
+  color: white;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .delete-card {
+    padding: 40px 25px;
+  }
+  
+  .delete-title {
+    font-size: 1.6rem;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .btn-delete, .btn-cancel {
+    width: 100%;
+    justify-content: center;
+  }
+}
+</style>
 
 {% endblock %}

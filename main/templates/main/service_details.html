@@ -1,215 +1,999 @@
 {% extends 'main/base.html' %}
 {% load static %}
-
-{% block title %}{{ service.service_name }} - Service Details{% endblock %}
-
+{% block title %}{{ service.service_name }} - Ahiolu{% endblock %}
 {% block content %}
 
-<!-- Page Title -->
-<div class="page-title dark-background" data-aos="fade" style="background-image: url({% static 'assets/img/page-title-bg.webp' %});">
-  <div class="container position-relative">
-    <br><br><br>
-    <h1>{{ service.service_name }}</h1>
-    <p>Professional and reliable services tailored to your needs.</p>
-    <nav class="breadcrumbs">
-      <ol>
-        <li><a href="{% url 'home' %}">Home</a></li>
-        <li><a href="{% url 'service_list' %}">Services</a></li>
-        <li class="current">{{ service.service_name }}</li>
-      </ol>
-    </nav>
+<!-- Service Hero Section -->
+<section class="service-hero">
+  <div class="container">
+    <div class="breadcrumb-modern">
+      <a href="{% url 'home' %}"><i class="bi bi-house-door"></i> Home</a>
+      <i class="bi bi-chevron-right"></i>
+      <a href="{% url 'service_list' %}">Services</a>
+      <i class="bi bi-chevron-right"></i>
+      <span>{{ service.service_name|truncatewords:5 }}</span>
+    </div>
   </div>
-</div>
-<!-- End Page Title -->
+</section>
 
 <!-- Service Details Section -->
-<section id="service-details" class="service-details section">
+<section class="service-detail-section">
   <div class="container">
-    <div class="row gy-4">
+    <div class="service-detail-grid">
+      
+      <!-- Left: Service Provider Card -->
+      <div class="provider-section">
+        <div class="provider-card">
+          <div class="provider-image">
+            <img src="{{ service.service_image.url }}" alt="{{ service.service_name }}">
+            {% if service.is_promoted %}
+            <div class="pro-badge">
+              <i class="bi bi-award-fill"></i>
+              PRO
+            </div>
+            {% endif %}
+          </div>
+          
+          <div class="provider-info-box">
+            <h2>{{ service.service_provider_name }}</h2>
+            <div class="provider-title">
+              <i class="bi bi-briefcase-fill"></i>
+              {{ service.service_name }}
+            </div>
 
-      <!-- Sidebar with Services List -->
-      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-        <div class="services-list">
-          <strong>Other Services Offered</strong>
-          <a class="active">{{ service.other_service_a }}</a>
-          <a class="active">{{ service.other_service_b }}</a>
-          <a class="active">{{ service.other_service_c }}</a>
+            <!-- Rating -->
+            <div class="provider-rating">
+              <div class="stars-large">
+                {% with rating=service.average_rating %}
+                {% if rating %}
+                  {% for i in "12345" %}
+                    {% if forloop.counter <= rating|floatformat:0 %}
+                      <i class="bi bi-star-fill"></i>
+                    {% else %}
+                      <i class="bi bi-star"></i>
+                    {% endif %}
+                  {% endfor %}
+                {% else %}
+                  <i class="bi bi-star"></i>
+                  <i class="bi bi-star"></i>
+                  <i class="bi bi-star"></i>
+                  <i class="bi bi-star"></i>
+                  <i class="bi bi-star"></i>
+                {% endif %}
+                {% endwith %}
+              </div>
+              <span class="rating-value">{{ service.average_rating|default:"New" }}/5</span>
+              <span class="review-count-service">({{ service.rating_count }} reviews)</span>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+              <div class="stat-item">
+                <i class="bi bi-award"></i>
+                <div>
+                  <strong>{{ service.service_provider_experience_year }}</strong>
+                  <span>Years Experience</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <i class="bi bi-geo-alt-fill"></i>
+                <div>
+                  <strong>{{ service.service_city }}</strong>
+                  <span>{{ service.service_state }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Buttons -->
+            <div class="contact-buttons">
+              <button class="btn-contact-primary" data-bs-toggle="modal" data-bs-target="#contactModal">
+                <i class="bi bi-telephone-fill"></i>
+                Contact Me
+              </button>
+              <button class="btn-contact-secondary" onclick="shareService()">
+                <i class="bi bi-share-fill"></i>
+              </button>
+              <button class="btn-contact-secondary" id="reportServiceBtn">
+                <i class="bi bi-flag-fill"></i>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <h4>About the Service Provider</h4>
-        <p><strong>Name:</strong> {{ service.service_provider_name }}
-          <span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-              class="bi bi-patch-check-fill" viewBox="0 0 16 16">
-              <path
-                d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708" />
-            </svg>
-          </span>
-        </p>
-        <p><strong>Expertise:</strong> {{ service.service_provider_expertise }}</p>
-        <p><strong>Experience:</strong> {{ service.service_provider_experience_year }} year(s)</p>
-        <p><strong>State:</strong> {{ service.service_state }}</p>
-        <p><strong>City:</strong> {{ service.service_city }}</p>
-        {% if user.is_authenticated %}
-        <p><strong>Contact:</strong> {{ service.service_provider_email }}</p>
-        {% endif %}
-        <p><strong>Overall Rating:</strong> ⭐ {{ service.average_rating|default:"No Rating" }}/5
-          <span class="text-muted small ms-2">({{ service.service_ratings.count|default:0 }} Reviews)</span>
-        </p>
+        <!-- Share Options -->
+        <div id="shareServiceOptions" class="share-service-options" style="display: none;">
+          <h4>Share this service</h4>
+          <div class="share-buttons-service">
+            <a href="https://api.whatsapp.com/send?text={{ request.build_absolute_uri }}" target="_blank" class="share-btn-service whatsapp">
+              <i class="bi bi-whatsapp"></i>
+            </a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" class="share-btn-service facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}" target="_blank" class="share-btn-service twitter">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+            <a href="mailto:?subject=Check out this service&body={{ request.build_absolute_uri }}" class="share-btn-service email">
+              <i class="bi bi-envelope-fill"></i>
+            </a>
+          </div>
+        </div>
       </div>
 
-      <!-- Main Content Section -->
-      <div class="col-lg-8 service-details-container mx-auto" data-aos="fade-up" data-aos-delay="200">
-        <!-- Service Image -->
-        <div class="service-main-image">
-          <img src="{{ service.image.url }}" alt="{{ service.title }}" class="img-fluid rounded shadow-sm">
+      <!-- Right: Service Details -->
+      <div class="service-info-section">
+        <h1 class="service-title-detail">{{ service.service_name }}</h1>
+        
+        <!-- Service Description -->
+        <div class="service-description-box">
+          <h3><i class="bi bi-info-circle-fill"></i> About This Service</h3>
+          <p>{{ service.service_description }}</p>
         </div>
 
-        <!-- Service Name & Description -->
-        <div class="service-info mt-3 text-center">
-          <h3 class="text-primary fw-bold">{{ service.service_name }}</h3>
-          <p class="text-muted small">{{ service.service_description }}</p>
+        <!-- Expertise -->
+        <div class="expertise-box">
+          <h3><i class="bi bi-star-fill"></i> Expertise</h3>
+          <p>{{ service.service_provider_expertise }}</p>
         </div>
 
-        <!-- Additional Images -->
-        <div class="service-images mt-3 text-center">
-          <img src="{{ service.service_image.url }}" alt="{{ service.service_name }}" class="img-thumbnail"
-            style="max-width: 250px;">
-        </div>
-
-        <!-- How to Get Started -->
-        <div class="get-started mt-3">
-          <h5 class="fw-bold text-center">How to Get Started</h5>
-          <p class="text-muted small text-center">Reach out via email or contact us directly. We offer the best quality
-            services.</p>
-        </div>
-
-        <!-- Show Contact Button -->
-        <div class="contact-section text-center mt-3">
-          <button id="showContactBtn" class="btn btn-primary btn-sm px-4">Show Contact</button>
-          <!-- Hidden Contact Information -->
-          <div id="contactInfo" class="contact-info mt-2 p-2 bg-light border rounded text-center small"
-            style="display: none;">
-            {% if user.is_authenticated %}
-            <p class="fw-bold text-dark mb-1">📞 {{ service.service_provider_phone }}</p>
-            <p class="fw-bold text-dark mb-0">📧 {{ service.service_provider_email }}</p>
-            {% else %}
-            <p class="text-danger fw-bold">You must be logged in to view contact details.</p>
-            <a href="{% url 'login' %}" class="btn btn-danger btn-lg w-100 shadow-sm">
-              🔐 Login to Continue
-            </a>
+        <!-- Other Services Offered -->
+        {% if service.other_service_a or service.other_service_b or service.other_service_c %}
+        <div class="other-services-box">
+          <h3><i class="bi bi-list-check"></i> Other Services Offered</h3>
+          <div class="services-tags">
+            {% if service.other_service_a %}
+            <span class="service-tag">{{ service.other_service_a }}</span>
+            {% endif %}
+            {% if service.other_service_b %}
+            <span class="service-tag">{{ service.other_service_b }}</span>
+            {% endif %}
+            {% if service.other_service_c %}
+            <span class="service-tag">{{ service.other_service_c }}</span>
             {% endif %}
           </div>
         </div>
+        {% endif %}
 
-        <!-- Share and Report Section -->
-        <div class="mt-4 text-center">
-          <h6 class="fw-bold">Share This Service</h6>
-          <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
-
-            <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank"
-              class="btn btn-sm btn-outline-primary">
-              <i class="bi bi-facebook"></i> 
-            </a>
-
-            <a href="https://wa.me/?text={{ request.build_absolute_uri }}" target="_blank"
-              class="btn btn-sm btn-outline-success">
-              <i class="bi bi-whatsapp"></i> 
-            </a>
-
-            <a href="https://x.com/intent/tweet?url={{ request.build_absolute_uri }}" target="_blank"
-              class="btn btn-sm btn-outline-dark">
-              <i class="bi bi-twitter-x"></i>
-            </a>
-
-            <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ request.build_absolute_uri }}" target="_blank"
-              class="btn btn-sm btn-outline-primary">
-              <i class="bi bi-linkedin"></i> 
-            </a>
-
-            <a href="https://telegram.me/share/url?url={{ request.build_absolute_uri }}" target="_blank"
-              class="btn btn-sm btn-outline-info">
-              <i class="bi bi-telegram"></i> 
-            </a>
-
-            <a href="mailto:?subject=Check%20this%20service&body=I%20thought%20you%20might%20like%20this:%20{{ request.build_absolute_uri }}"
-              class="btn btn-sm btn-outline-dark">
-              <i class="bi bi-envelope-fill"></i> 
-            </a>
-
-            <a href="https://www.instagram.com/" target="_blank"
-              class="btn btn-sm btn-outline-danger" title="Copy the link and share on Instagram">
-              <i class="bi bi-instagram"></i> 
-            </a>
-
+        <!-- Service Details Grid -->
+        <div class="service-details-grid">
+          <div class="detail-card">
+            <i class="bi bi-tag-fill"></i>
+            <div>
+              <strong>Category</strong>
+              <p>{{ service.service_category|title }}</p>
+            </div>
           </div>
-
-          <!-- Report Button -->
-          <button class="btn btn-outline-danger btn-sm" onclick="reportUnavailable()">
-            🚫 Report as Unavailable
-          </button>
+          <div class="detail-card">
+            <i class="bi bi-clock-fill"></i>
+            <div>
+              <strong>Response Time</strong>
+              <p>Fast Response</p>
+            </div>
+          </div>
+          <div class="detail-card">
+            <i class="bi bi-shield-check"></i>
+            <div>
+              <strong>Verified</strong>
+              <p>Trusted Provider</p>
+            </div>
+          </div>
         </div>
-
-
-        <!-- JavaScript -->
-        <script>
-          document.getElementById("showContactBtn").addEventListener("click", function () {
-            var contactDiv = document.getElementById("contactInfo");
-            if (contactDiv.style.display === "none") {
-              contactDiv.style.display = "block";
-              this.innerText = "Hide Contact";
-            } else {
-              contactDiv.style.display = "none";
-              this.innerText = "Show Contact";
-            }
-          });
-
-          function reportUnavailable() {
-            alert("Thank you for reporting. Our team will look into it.");
-          }
-        </script>
-
-        <!-- Custom Styling -->
-        <style>
-          .service-details-container {
-            background: #fff;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.08);
-            max-width: 550px;
-          }
-
-          .service-main-image img {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-          }
-
-          .service-images img {
-            max-width: 200px;
-            height: auto;
-            border-radius: 6px;
-          }
-
-          .contact-section .btn {
-            font-size: 0.9rem;
-            padding: 8px 16px;
-          }
-
-          .contact-info p {
-            font-size: 0.85rem;
-          }
-
-          .contact-buttons .btn {
-            font-size: 0.85rem;
-            padding: 6px 12px;
-          }
-        </style>
-
       </div>
     </div>
   </div>
 </section>
-<!-- /Service Details Section -->
+
+<!-- Reviews Section -->
+<section class="service-reviews-section">
+  <div class="container">
+    <div class="reviews-header-service">
+      <h2>Client Reviews</h2>
+      <a href="{% url 'service_rate' service.id %}" class="btn-write-review-service">
+        <i class="bi bi-pencil-fill"></i>
+        Write a Review
+      </a>
+    </div>
+
+    {% if ratings %}
+    <div class="reviews-grid-service">
+      {% for rating in ratings|slice:":6" %}
+      <div class="review-card-service">
+        <div class="review-header-service">
+          <div class="reviewer-info-service">
+            <div class="reviewer-avatar-service">
+              {{ rating.user_name|first|upper }}
+            </div>
+            <div>
+              <strong>{{ rating.user_name }}</strong>
+              <span class="review-date-service">{{ rating.created_at|date:"M d, Y" }}</span>
+            </div>
+          </div>
+          <div class="review-rating-service">
+            {% for i in "12345" %}
+              {% if forloop.counter <= rating.rating|floatformat:0 %}
+                <i class="bi bi-star-fill"></i>
+              {% else %}
+                <i class="bi bi-star"></i>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        <p class="review-text-service">{{ rating.review }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-reviews-service">
+      <i class="bi bi-chat-dots"></i>
+      <h3>No reviews yet</h3>
+      <p>Be the first to review this service provider</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Contact Modal -->
+<div class="modal fade" id="contactModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content premium-modal-service">
+      <div class="modal-header">
+        <h5><i class="bi bi-telephone"></i> Contact {{ service.service_provider_name }}</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        {% if user.is_authenticated %}
+          <div class="contact-info-service">
+            <div class="contact-item-service">
+              <i class="bi bi-telephone-fill"></i>
+              <div>
+                <strong>Phone</strong>
+                <p>{{ service.service_provider_phone }}</p>
+              </div>
+            </div>
+            <div class="contact-item-service">
+              <i class="bi bi-envelope-fill"></i>
+              <div>
+                <strong>Email</strong>
+                <p>{{ service.service_provider_email }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a href="tel:{{ service.service_provider_phone }}" class="btn-call-service">
+              <i class="bi bi-telephone-fill"></i>
+              Call Now
+            </a>
+            <a href="mailto:{{ service.service_provider_email }}" class="btn-email-service">
+              <i class="bi bi-envelope-fill"></i>
+              Send Email
+            </a>
+          </div>
+        {% else %}
+          <p class="login-prompt-service">Please login to view contact details</p>
+          <a href="{% url 'login' %}" class="btn-login-modal-service">
+            <i class="bi bi-box-arrow-in-right"></i>
+            Login Now
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Service Hero */
+.service-hero {
+  background: #F5F5F5;
+  padding: 30px 0;
+}
+
+.breadcrumb-modern {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.breadcrumb-modern a {
+  color: #666;
+  text-decoration: none;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.breadcrumb-modern a:hover {
+  color: #FF6B35;
+}
+
+.breadcrumb-modern i {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+.breadcrumb-modern span {
+  color: #FF6B35;
+  font-weight: 600;
+}
+
+/* Service Detail Section */
+.service-detail-section {
+  padding: 60px 20px;
+  background: #FFF;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.service-detail-grid {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Provider Section */
+.provider-section {
+  position: sticky;
+  top: 100px;
+}
+
+.provider-card {
+  background: #FFF;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  border: 3px solid #F0F0F0;
+}
+
+.provider-image {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+}
+
+.provider-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pro-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #1A1A1A, #2D2D2D);
+  color: #FFF;
+  border-radius: 50px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.provider-info-box {
+  padding: 30px;
+}
+
+.provider-info-box h2 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #1A1A1A;
+  margin-bottom: 10px;
+}
+
+.provider-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #666;
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #F0F0F0;
+}
+
+.provider-title i {
+  color: #FF6B35;
+  font-size: 1.2rem;
+}
+
+/* Provider Rating */
+.provider-rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.stars-large {
+  display: flex;
+  gap: 5px;
+  color: #FFB800;
+  font-size: 1.5rem;
+}
+
+.rating-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.review-count-service {
+  color: #999;
+  font-size: 0.95rem;
+}
+
+/* Quick Stats */
+.quick-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: #F5F5F5;
+  border-radius: 12px;
+}
+
+.stat-item i {
+  font-size: 1.8rem;
+  color: #FF6B35;
+}
+
+.stat-item strong {
+  display: block;
+  font-size: 1.1rem;
+  color: #1A1A1A;
+  font-weight: 700;
+}
+
+.stat-item span {
+  display: block;
+  font-size: 0.85rem;
+  color: #999;
+}
+
+/* Contact Buttons */
+.contact-buttons {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+}
+
+.btn-contact-primary {
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #FF6B35, #FF8F5E);
+  color: #FFF;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.btn-contact-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+}
+
+.btn-contact-secondary {
+  width: 50px;
+  height: 50px;
+  background: #FFF;
+  color: #1A1A1A;
+  border: 2px solid #1A1A1A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-contact-secondary:hover {
+  background: #1A1A1A;
+  color: #FFF;
+  transform: scale(1.1);
+}
+
+/* Share Options */
+.share-service-options {
+  margin-top: 20px;
+  padding: 25px;
+  background: #F5F5F5;
+  border-radius: 15px;
+}
+
+.share-service-options h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #1A1A1A;
+}
+
+.share-buttons-service {
+  display: flex;
+  gap: 12px;
+}
+
+.share-btn-service {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #FFF;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.share-btn-service:hover {
+  transform: scale(1.1);
+}
+
+.share-btn-service.whatsapp {
+  background: #25D366;
+}
+
+.share-btn-service.facebook {
+  background: #1877F2;
+}
+
+.share-btn-service.twitter {
+  background: #1DA1F2;
+}
+
+.share-btn-service.email {
+  background: #EA4335;
+}
+
+/* Service Info Section */
+.service-title-detail {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #1A1A1A;
+  margin-bottom: 30px;
+  line-height: 1.2;
+}
+
+.service-description-box,
+.expertise-box,
+.other-services-box {
+  padding: 30px;
+  background: #F5F5F5;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  border-left: 5px solid #FF6B35;
+}
+
+.service-description-box h3,
+.expertise-box h3,
+.other-services-box h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 15px;
+}
+
+.service-description-box h3 i,
+.expertise-box h3 i,
+.other-services-box h3 i {
+  color: #FF6B35;
+}
+
+.service-description-box p,
+.expertise-box p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #666;
+  margin: 0;
+}
+
+/* Services Tags */
+.services-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.service-tag {
+  padding: 10px 20px;
+  background: #FFF;
+  border: 2px solid #FF6B35;
+  color: #FF6B35;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Service Details Grid */
+.service-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.detail-card {
+  display: flex;
+  gap: 15px;
+  padding: 25px;
+  background: #F5F5F5;
+  border-radius: 15px;
+  transition: all 0.3s;
+}
+
+.detail-card:hover {
+  background: #FFF;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transform: translateY(-3px);
+}
+
+.detail-card i {
+  font-size: 1.8rem;
+  color: #FF6B35;
+}
+
+.detail-card strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #999;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.detail-card p {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin: 0;
+}
+
+/* Reviews Section */
+.service-reviews-section {
+  padding: 80px 20px;
+  background: #F5F5F5;
+}
+
+.reviews-header-service {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.reviews-header-service h2 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #1A1A1A;
+}
+
+.btn-write-review-service {
+  padding: 15px 35px;
+  background: linear-gradient(135deg, #FF6B35, #FF8F5E);
+  color: #FFF;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s;
+}
+
+.btn-write-review-service:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+  color: #FFF;
+}
+
+.reviews-grid-service {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.review-card-service {
+  background: #FFF;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+}
+
+.review-card-service:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.review-header-service {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.reviewer-info-service {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviewer-avatar-service {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #FF6B35, #FF8F5E);
+  color: #FFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.reviewer-info-service strong {
+  display: block;
+  font-size: 1rem;
+  color: #1A1A1A;
+}
+
+.review-date-service {
+  display: block;
+  font-size: 0.85rem;
+  color: #999;
+  margin-top: 3px;
+}
+
+.review-rating-service {
+  display: flex;
+  gap: 3px;
+  color: #FFB800;
+  font-size: 1rem;
+}
+
+.review-text-service {
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.no-reviews-service {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.no-reviews-service i {
+  font-size: 5rem;
+  color: #CCC;
+  margin-bottom: 20px;
+}
+
+.no-reviews-service h3 {
+  font-size: 1.8rem;
+  color: #1A1A1A;
+  margin-bottom: 10px;
+}
+
+.no-reviews-service p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* Modal */
+.premium-modal-service {
+  border-radius: 25px;
+  border: none;
+  overflow: hidden;
+}
+
+.premium-modal-service .modal-header {
+  background: linear-gradient(135deg, #1A1A1A, #2D2D2D);
+  color: #FFF;
+  border: none;
+  padding: 25px 30px;
+}
+
+.premium-modal-service .modal-header h5 {
+  font-weight: 700;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.premium-modal-service .modal-body {
+  padding: 40px 30px;
+}
+
+.contact-info-service {
+  margin-bottom: 25px;
+}
+
+.contact-item-service {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  background: #F5F5F5;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.contact-item-service i {
+  font-size: 2rem;
+  color: #FF6B35;
+}
+
+.contact-item-service strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #999;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.contact-item-service p {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin: 0;
+  word-break: break-all;
+}
+
+.contact-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.btn-call-service,
+.btn-email-service {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s;
+  font-size: 1rem;
+}
+
+.btn-call-service {
+  background: linear-gradient(135deg, #FF6B35, #FF8F5E);
+  color: #FFF;
+}
+
+.btn-call-service:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+  color: #FFF;
+}
+
+.btn-email-service {
+  background: #1A1A1A;
+  color: #FFF;
+}
+
+.btn-email-service:hover {
+  background: #2D2D2D;
+  color: #FFF;
+  transform: scale(1.05);
+}
+
+.login-prompt-service {
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+}
+
+.btn-login-modal-service {
+  display: block;
+  padding: 15px;
+  background: #1A1A1A;
+  color: #FFF;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.3s;
+  font-size: 1.1rem;
+}
+
+.btn-login-modal-service:hover {
+  background: #FF6B35;
+  color: #FFF;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .service-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .provider-section {
+    position: relative;
+    top: 0;
+  }
+
+  .service-title-detail {
+    font-size: 2.2rem;
+  }
+
+  .service-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-grid-service {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .quick-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-header-service {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .contact-actions {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+function shareService() {
+  const shareOptions = document.getElementById('shareServiceOptions');
+  if (shareOptions.style.display === 'none') {
+    shareOptions.style.display = 'block';
+  } else {
+    shareOptions.style.display = 'none';
+  }
+}
+
+document.getElementById('reportServiceBtn').addEventListener('click', function() {
+  {% if user.is_authenticated %}
+  alert('Thank you for reporting. Our team will review this service provider.');
+  {% else %}
+  alert('Please login to report this service.');
+  {% endif %}
+});
+</script>
 
 {% endblock %}

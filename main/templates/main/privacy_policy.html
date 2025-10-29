@@ -1,51 +1,295 @@
 {% extends 'main/base.html' %}
 {% load static %}
-
 {% block title %}Privacy Policy{% endblock %}
-
 {% block content %}
-  <main class="main">
 
-    <!-- Page Title -->
-    <div class="page-title dark-background" data-aos="fade" style="background-image: url({% static 'assets/img/page-title-bg.webp' %});">
-      <div class="container position-relative">
-        <h1>Privacy Policy</h1>
-        <p>How we handle your data</p>
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="{% url 'home' %}">Home</a></li>
-            <li class="current">Privacy Policy</li>
-          </ol>
-        </nav>
+<main class="main">
+  <!-- Hero Section -->
+  <section class="policy-hero">
+    <div class="container">
+      <h1 class="hero-title">Privacy Policy</h1>
+      <p class="hero-subtitle">How we handle and protect your data</p>
+      <div class="last-updated">Last Updated: October 2024</div>
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <section class="policy-content">
+    <div class="container">
+      <div class="content-wrapper">
+        <div class="policy-intro">
+          <p class="intro-text">Your privacy is important to us. This policy explains how we collect, use, and protect your personal information when you use Ahiolu.</p>
+        </div>
+
+        <div class="policy-sections">
+          <div class="policy-section">
+            <div class="section-number">01</div>
+            <h2>Information Collection</h2>
+            <p>We collect personal data such as your name, email address, phone number, and payment details when you use our platform to book services or purchase products. This information is necessary to provide you with our services and process your transactions.</p>
+          </div>
+
+          <div class="policy-section">
+            <div class="section-number">02</div>
+            <h2>Use of Information</h2>
+            <p>Your information is used to:</p>
+            <ul>
+              <li>Provide the services you've requested</li>
+              <li>Process payments and transactions</li>
+              <li>Improve your experience with Ahiolu</li>
+              <li>Communicate important updates</li>
+              <li>Ensure platform security</li>
+            </ul>
+          </div>
+
+          <div class="policy-section">
+            <div class="section-number">03</div>
+            <h2>Data Security</h2>
+            <p>We take appropriate measures to protect your data, including:</p>
+            <ul>
+              <li>End-to-end encryption for sensitive data</li>
+              <li>Secure servers with regular backups</li>
+              <li>Regular security audits</li>
+              <li>Restricted access to personal information</li>
+              <li>Compliance with industry standards</li>
+            </ul>
+          </div>
+
+          <div class="policy-section">
+            <div class="section-number">04</div>
+            <h2>Sharing of Information</h2>
+            <p>We do not share your personal data with third parties unless:</p>
+            <ul>
+              <li>Required by law or legal process</li>
+              <li>Necessary for completing a service or product transaction</li>
+              <li>You have given explicit consent</li>
+              <li>Required for fraud prevention</li>
+            </ul>
+          </div>
+
+          <div class="policy-section">
+            <div class="section-number">05</div>
+            <h2>Cookies</h2>
+            <p>Our website uses cookies to enhance your experience. Cookies help us:</p>
+            <ul>
+              <li>Remember your preferences</li>
+              <li>Understand how you use our platform</li>
+              <li>Improve site functionality</li>
+              <li>Provide personalized content</li>
+            </ul>
+            <p>You can disable cookies through your browser settings, but some features may not work properly.</p>
+          </div>
+
+          <div class="policy-section">
+            <div class="section-number">06</div>
+            <h2>Your Rights</h2>
+            <p>You have the right to:</p>
+            <ul>
+              <li>Access your personal data</li>
+              <li>Request corrections to your information</li>
+              <li>Delete your account and data</li>
+              <li>Opt-out of marketing communications</li>
+              <li>Export your data</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <div class="contact-icon">
+            <i class="bi bi-envelope"></i>
+          </div>
+          <h3>Questions About Privacy?</h3>
+          <p>If you have any questions or concerns about our privacy policy, please contact us:</p>
+          <a href="mailto:support@ahiolu.com" class="contact-email">support@ahiolu.com</a>
+        </div>
       </div>
-    </div><!-- End Page Title -->
+    </div>
+  </section>
+</main>
 
-    <!-- Privacy Policy Section -->
-    <section id="privacy-policy" class="privacy-policy section">
+<style>
+.policy-hero {
+  background: linear-gradient(135deg, #000 0%, #333 100%);
+  padding: 80px 20px;
+  text-align: center;
+  color: white;
+}
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h3>Privacy Policy</h3>
-      </div><!-- End Section Title -->
-      <strong><h4 style="text-align: center; padding-bottom: 30px;">Your privacy is important to us. Please read this policy to understand how we collect, use, and protect your personal information.</h4></strong>
+.hero-title {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
 
-      <div class="container" data-aos="fade-up">
-        <h4>1. Information Collection</h4>
-        <p>We collect personal data such as your name, email address, phone number, and payment details when you use our platform to book services or purchase products.</p>
+.hero-subtitle {
+  font-size: 1.3rem;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
 
-        <h3>2. Use of Information</h3>
-        <p>Your information is used to provide the services you've requested, process payments, and improve your experience with Ahiolu.</p>
+.last-updated {
+  display: inline-block;
+  padding: 8px 20px;
+  background: rgba(255, 107, 53, 0.2);
+  border: 2px solid #ff6b35;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  color: #ff6b35;
+}
 
-        <h4>3. Data Security</h4>
-        <p>We take appropriate measures to protect your data, including encryption, secure servers, and regular security audits to safeguard your personal information.</p>
+.policy-content {
+  padding: 80px 20px;
+  background: #f8f9fa;
+}
 
-        <h4>4. Sharing of Information</h4>
-        <p>We do not share your personal data with third parties unless required by law or necessary for the completion of a service or product transaction.</p>
+.content-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
 
-        <h4>5. Cookies</h4>
-        <p>Our website uses cookies to enhance your experience. You can disable cookies through your browser settings, but some features may not work properly.</p>
-      </div>
-    </section><!-- /Privacy Policy Section -->
+.policy-intro {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+  border-left: 5px solid #ff6b35;
+}
 
-  </main>
+.intro-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #333;
+  margin: 0;
+}
+
+.policy-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.policy-section {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.policy-section:hover {
+  transform: translateX(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.section-number {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  font-size: 3rem;
+  font-weight: 900;
+  color: #ff6b35;
+  opacity: 0.1;
+}
+
+.policy-section h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 20px;
+}
+
+.policy-section p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.policy-section ul {
+  margin: 20px 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.policy-section li {
+  padding: 12px 0 12px 35px;
+  position: relative;
+  font-size: 1.05rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+.policy-section li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #ff6b35;
+  font-weight: 900;
+  font-size: 1.3rem;
+}
+
+.contact-box {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  padding: 50px 40px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  margin-top: 50px;
+}
+
+.contact-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.contact-box h3 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.contact-box p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  opacity: 0.95;
+}
+
+.contact-email {
+  display: inline-block;
+  padding: 15px 40px;
+  background: white;
+  color: #ff6b35;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.3s;
+}
+
+.contact-email:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  color: #e85a28;
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .policy-intro, .policy-section, .contact-box {
+    padding: 30px 25px;
+  }
+  
+  .section-number {
+    font-size: 2rem;
+    top: 20px;
+    right: 20px;
+  }
+  
+  .policy-section:hover {
+    transform: translateX(5px);
+  }
+}
+</style>
+
 {% endblock %}

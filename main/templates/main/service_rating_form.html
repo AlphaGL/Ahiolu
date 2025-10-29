@@ -4,87 +4,243 @@
 {% block content %}
 
 <main class="main">
-  <!-- Page Title -->
-  <div class="page-title dark-background" data-aos="fade" style="background-image: url({% static 'assets/img/page-title-bg.webp' %});">
-    <div class="container position-relative">
-      <br><br><br>
-      <h1>Rate Service</h1>
-      <nav class="breadcrumbs">
-        <ol>
-          <li><a href="{% url 'home' %}">Home</a></li>
-          <li class="current">Rate Service</li>
-        </ol>
-      </nav>
+  <!-- Hero Section -->
+  <section class="rating-hero">
+    <div class="container">
+      <h1 class="hero-title">
+        <i class="bi bi-star-fill"></i> Rate This Service
+      </h1>
+      <p class="hero-subtitle">Share your experience and help others find quality services</p>
     </div>
-  </div><!-- End Page Title -->
+  </section>
 
   <!-- Form Section -->
-  <section class="py-4">
+  <section class="rating-section">
     <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-7">
-          <div class="card shadow-sm border border-secondary">
-            <div class="card-header bg-secondary text-white text-center">
-              <h4 class="fw-semibold my-2">Share Your Experience</h4>
-            </div>
-            <div class="card-body px-4 py-4">
-              <form method="post">
-                {% csrf_token %}
-                <div class="row g-3">
-                  {% for field in form %}
-                  <div class="col-md-12">
-                    <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}</label>
-                    {{ field }}
-                    {% if field.errors %}
-                    <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
-                    {% endif %}
-                  </div>
-                  {% endfor %}
-                </div>
-                <div class="text-center mt-4">
-                  <button type="submit" class="btn btn-dark px-4 py-2">Submit Rating</button>
-                </div>
-              </form>
-            </div>
+      <div class="rating-wrapper">
+        <div class="rating-card">
+          <div class="rating-intro">
+            <p>Your honest feedback helps build trust in our community. Rate this service based on your experience.</p>
           </div>
+
+          <form method="post" class="rating-form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+              <label for="{{ form.user_name.id_for_label }}" class="form-label">
+                <i class="bi bi-person"></i> Your Name
+                <span class="required">*</span>
+              </label>
+              {{ form.user_name }}
+              {% if form.user_name.errors %}
+                <div class="field-error">
+                  <i class="bi bi-x-circle"></i>
+                  {{ form.user_name.errors|striptags }}
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="{{ form.rating.id_for_label }}" class="form-label">
+                <i class="bi bi-star-fill"></i> Rating
+                <span class="required">*</span>
+              </label>
+              {{ form.rating }}
+              {% if form.rating.errors %}
+                <div class="field-error">
+                  <i class="bi bi-x-circle"></i>
+                  {{ form.rating.errors|striptags }}
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="{{ form.review.id_for_label }}" class="form-label">
+                <i class="bi bi-chat-text"></i> Review (Optional)
+              </label>
+              {{ form.review }}
+              {% if form.review.errors %}
+                <div class="field-error">
+                  <i class="bi bi-x-circle"></i>
+                  {{ form.review.errors|striptags }}
+                </div>
+              {% endif %}
+              <small class="field-help">Share details about your experience with this service</small>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-submit">
+                <i class="bi bi-check-circle"></i>
+                Submit Rating
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<!-- Custom Styling -->
 <style>
-  .page-title {
-    border-bottom: 4px solid #888;
+.rating-hero {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  padding: 60px 20px;
+  text-align: center;
+  color: white;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.95;
+}
+
+.rating-section {
+  padding: 60px 20px;
+  background: #f8f9fa;
+}
+
+.rating-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.rating-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.rating-intro {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 25px;
+  background: linear-gradient(135deg, #d1fae5 0%, #fff 100%);
+  border-radius: 15px;
+  border-left: 5px solid #10b981;
+}
+
+.rating-intro p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #666;
+  margin: 0;
+}
+
+.form-group {
+  margin-bottom: 30px;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.required {
+  color: #10b981;
+  margin-left: 3px;
+}
+
+.rating-form input[type="text"],
+.rating-form select,
+.rating-form textarea {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s;
+  background: #f8f9fa;
+}
+
+.rating-form input:focus,
+.rating-form select:focus,
+.rating-form textarea:focus {
+  border-color: #10b981;
+  background: white;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.rating-form textarea {
+  resize: vertical;
+  min-height: 150px;
+  font-family: inherit;
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #dc3545;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.field-help {
+  display: block;
+  color: #999;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.btn-submit {
+  padding: 15px 50px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-submit:hover {
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 1.8rem;
+    flex-direction: column;
+    gap: 10px;
   }
-  .form-label {
-    font-weight: 600;
-    color: #333;
+  
+  .rating-card {
+    padding: 30px 20px;
   }
-  input, select, textarea {
+  
+  .btn-submit {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #888;
-    border-radius: 6px;
-    background-color: #f8f9fa;
+    justify-content: center;
   }
-  input:focus, select:focus, textarea:focus {
-    border-color: #555;
-    background-color: white;
-    outline: none;
-  }
-  .btn-dark {
-    background-color: #333;
-    border-radius: 5px;
-    font-weight: 600;
-  }
-  .btn-dark:hover {
-    background-color: #222;
-  }
-  .card {
-    border-radius: 8px;
-  }
+}
 </style>
 
 {% endblock %}

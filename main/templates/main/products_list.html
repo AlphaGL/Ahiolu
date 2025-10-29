@@ -1,282 +1,514 @@
 {% extends 'main/base.html' %}
 {% load static %}
-{% block title %}Our Products{% endblock %}
+{% block title %}Shop Products - Ahiolu{% endblock %}
 {% block content %}
 
-<!-- Page Title -->
-<div class="page-title dark-background text-center py-5" style="background-image: url({% static 'assets/img/page-title-bg.webp' %}); background-size: cover;">
-  <div class="container position-relative">
-    <br><br><br>
+<!-- Simple Page Header -->
+<div class="page-header">
+  <div class="container">
     <h1>Shop Products</h1>
-    <p>Discover premium products with high quality and reliability.</p>
-    <nav class="breadcrumbs">
-      <ol>
-        <li><a href="{% url 'home' %}">Home</a></li>
-        <li class="current">Products</li>
-      </ol>
-    </nav>
+    <p>Find quality products at great prices</p>
   </div>
-</div><!-- End Page Title -->
-
-<!-- Search and Filters Section -->
-<div class="container py-4">
-  <form method="GET" class="row gy-3">
-    <div class="col-md-6">
-      <input type="text" name="search" class="form-control shadow-sm" placeholder="🔍 Search for products..." value="{{ request.GET.search }}">
-    </div>
-
-    <div class="col-md-6">
-      <div class="row row-cols-auto g-2 justify-content-md-end">
-        <p class="text-black">Filter Products based on</p>
-        <br>
-        <!-- Category -->
-        <div class="col">
-          <select name="category" class="form-select shadow-sm">
-            <option value="">All Categories</option>
-            {% for cat in categories %}
-              <option value="{{ cat }}" {% if cat == selected_category %}selected{% endif %}>{{ cat }}</option>
-            {% endfor %}
-          </select>
-        </div>
-
-        <!-- State -->
-        <div class="col">
-          <select name="state" class="form-select shadow-sm">
-            <option value="">All State</option>
-            {% for s in states %}
-              <option value="{{ s }}" {% if s == selected_state %}selected{% endif %}>{{ s }}</option>
-            {% endfor %}
-          </select>
-        </div>
-
-        <!-- City -->
-        <div class="col">
-          <select name="city" class="form-select shadow-sm">
-            <option value="">All City</option>
-            {% for city in cities %}
-              <option value="{{ city }}" {% if city == selected_city %}selected{% endif %}>{{ city }}</option>
-            {% endfor %}
-          </select>
-        </div>
-
-        <!-- Submit Button -->
-        <div class="col">
-          <button type="submit" class="btn btn-primary shadow-sm px-4">Apply</button>
-        </div>
-      </div>
-    </div>
-  </form>
 </div>
 
-<!-- Product Listings -->
-<section id="portfolio" class="portfolio section py-5">
+<!-- Search and Filter Bar -->
+<div class="filter-bar">
   <div class="container">
-    <div class="row gy-4 product-grid">
-      {% for product in products %}
-      <div class="col-lg-4 col-md-6 col-sm-12">
-        <div class="card shadow-sm border-0 product-card">
-          <!-- Product Image -->
-          <div class="position-relative">
-            <img src="{{ product.product_image.url }}" 
-                 class="card-img-top img-fluid rounded-top" 
-                 alt="{{ product.product_name }}" 
-                 style="height: 220px; object-fit: cover;">
-          </div>
-
-          <div class="card-body">
-            <!-- Product Name -->
-            <h5 class="fw-bold text-center">{{ product.product_name }}</h5>
-
-            <!-- Product Description (Shortened) -->
-            <p class="text-muted small text-center">
-              {{ product.product_description|truncatewords:15 }}
-            </p>
-
-            <!-- Price -->
-            <p class="text-center fw-bold text-success">
-              💰 <span style="font-size: 1.2em;">₦{{ product.product_price }}.00</span>
-            </p>
-
-            <!-- Rating & Reviews -->
-            <div class="d-flex justify-content-center align-items-center mb-2">
-              ⭐ <strong class="ms-1">{{ product.average_rating|default:"No Rating" }}/5</strong>
-              <span class="text-muted small ms-2">({{ product.product_ratings.count|default:0 }} Reviews)</span>
-            </div>
-
-            <!-- Location -->
-            <div class="text-center mb-3">
-              <i class="bi bi-geo-alt text-danger"></i> 
-              <span class="text-primary">{{ product.product_city }}, {{ product.product_state }}</span>
-            </div>
-
-            <!-- Details Button -->
-            <div class="text-center mb-2">
-              <a href="{% url 'product_detail' product.id %}" class="btn btn-outline-primary btn-sm w-50">
-                View Details
-              </a>
-            </div>
-
-            <!-- Rate Product Button -->
-            <div class="text-center">
-              <button class="btn btn-warning btn-sm w-20" data-bs-toggle="modal" data-bs-target="#rateProductModal{{ product.id }}">
-                ⭐ Share Feedback
-              </button>
-              <a href="{% url 'product_reviews' product.id %}" class="btn btn-outline-secondary btn-sm w-20 text-black">
-                ⭐ View Reviews
-              </a>          
-            </div>
-          </div>
-        </div>
+    <form method="GET" class="filter-form">
+      <!-- Main Search -->
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input 
+          type="text" 
+          name="search" 
+          placeholder="What are you looking for?" 
+          value="{{ request.GET.search }}"
+        >
       </div>
 
-      <!-- Rating Modal -->
-      <div class="modal fade" id="rateProductModal{{ product.id }}" tabindex="-1" 
-           aria-labelledby="rateProductModalLabel{{ product.id }}" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content shadow-lg rounded-4">
-            <div class="modal-header bg-dark text-white border-0">
-              <h5 class="modal-title fw-bold text-white" id="rateProductModalLabel{{ product.id }}">
-                ⭐ Rate {{ product.product_name }}
-              </h5>
-              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body text-center">
-              {% if user.is_authenticated %}
-              <p class="text-primary fw-semibold">
-                Please ensure your rating is fair and transparent to help others make informed decisions.
-              </p>
-              <a href="{% url 'product_rate' product.id %}" class="btn btn-primary btn-lg w-100 shadow-sm">
-                Proceed <i class="fas fa-arrow-right"></i>
-              </a>
-              {% else %}
-              <p class="text-danger fw-bold">You must be logged in to submit a rating.</p>
-              <a href="{% url 'login' %}" class="btn btn-danger btn-lg w-100 shadow-sm">
-                🔐 Login to Continue
-              </a>
+      <!-- Filters -->
+      <div class="filter-options">
+        <select name="category" class="filter-select">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat }}" {% if cat == selected_category %}selected{% endif %}>
+              {{ cat|title }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <select name="state" class="filter-select">
+          <option value="">All States</option>
+          {% for s in states %}
+            <option value="{{ s }}" {% if s == selected_state %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+
+        <select name="city" class="filter-select">
+          <option value="">All Cities</option>
+          {% for city in cities %}
+            <option value="{{ city }}" {% if city == selected_city %}selected{% endif %}>{{ city }}</option>
+          {% endfor %}
+        </select>
+
+        <button type="submit" class="apply-btn">
+          <i class="bi bi-funnel"></i> Filter
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Products Grid -->
+<section class="products-section">
+  <div class="container">
+    {% if products %}
+      <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+          <a href="{% url 'product_detail' product.id %}" class="product-link">
+            <!-- Product Image -->
+            <div class="product-img">
+              <img src="{{ product.product_image.url }}" alt="{{ product.product_name }}">
+              {% if product.is_promoted %}
+              <span class="badge-promoted">Featured</span>
               {% endif %}
             </div>
+
+            <!-- Product Details -->
+            <div class="product-details">
+              <h3 class="product-name">{{ product.product_name }}</h3>
+              
+              <div class="product-price-row">
+                <span class="price">₦{{ product.product_price }}</span>
+                <span class="rating">
+                  ⭐ {{ product.average_rating|default:"New" }}
+                </span>
+              </div>
+
+              <div class="product-location">
+                <i class="bi bi-geo-alt"></i>
+                {{ product.product_city }}, {{ product.product_state }}
+              </div>
+
+              <div class="product-brand">
+                {{ product.product_brand }}
+              </div>
+            </div>
+          </a>
+
+          <!-- Quick Actions -->
+          <div class="product-actions">
+            <a href="{% url 'product_detail' product.id %}" class="btn-view">
+              View Details
+            </a>
+            <button 
+              class="btn-rate" 
+              data-bs-toggle="modal" 
+              data-bs-target="#rateModal{{ product.id }}"
+            >
+              ⭐ Rate
+            </button>
           </div>
         </div>
-      </div>
 
-      {% empty %}
-      <p class="text-center text-muted">No products found matching your criteria.</p>
-      {% endfor %}
-    </div>
+        <!-- Rating Modal (Simplified) -->
+        <div class="modal fade" id="rateModal{{ product.id }}" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modern-modal">
+              <div class="modal-header">
+                <h5>Rate {{ product.product_name }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                {% if user.is_authenticated %}
+                  <p>Help others by sharing your honest feedback</p>
+                  <a href="{% url 'product_rate' product.id %}" class="btn-primary-modal">
+                    Continue to Rating
+                  </a>
+                {% else %}
+                  <p>Please log in to rate this product</p>
+                  <a href="{% url 'login' %}" class="btn-primary-modal">
+                    Log In
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <i class="bi bi-inbox"></i>
+        <h3>No products found</h3>
+        <p>Try adjusting your filters or search terms</p>
+        <a href="{% url 'product_list' %}" class="btn-reset">Clear Filters</a>
+      </div>
+    {% endif %}
   </div>
 </section>
 
-{% endblock %}
-
-<!-- Custom CSS for Responsiveness -->
 <style>
-  /* General Styles */
-  .product-card {
-    border-radius: 12px;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* Page Header */
+.page-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* Filter Bar */
+.filter-bar {
+  background: white;
+  padding: 25px 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 80px;
+  z-index: 100;
+}
+
+.filter-form {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 250px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 50px;
+  padding: 12px 20px;
+}
+
+.search-box i {
+  color: #999;
+  margin-right: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1rem;
+}
+
+.filter-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-select {
+  padding: 12px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 50px;
+  background: white;
+  font-size: 0.95rem;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.filter-select:focus {
+  border-color: #667eea;
+}
+
+.apply-btn {
+  padding: 12px 30px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.apply-btn:hover {
+  background: #5568d3;
+  transform: scale(1.05);
+}
+
+/* Products Section */
+.products-section {
+  padding: 40px 20px;
+  background: #f8f9fa;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.product-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.product-img {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.product-card:hover .product-img img {
+  transform: scale(1.08);
+}
+
+.badge-promoted {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #fbbf24;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.product-details {
+  padding: 20px;
+}
+
+.product-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.rating {
+  font-size: 0.9rem;
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.product-location {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.product-location i {
+  color: #ef4444;
+}
+
+.product-brand {
+  font-size: 0.85rem;
+  color: #999;
+  font-weight: 500;
+}
+
+.product-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 0 20px 20px;
+}
+
+.btn-view {
+  padding: 10px 20px;
+  background: #667eea;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.btn-view:hover {
+  background: #5568d3;
+  color: white;
+}
+
+.btn-rate {
+  padding: 10px 20px;
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-rate:hover {
+  background: #667eea;
+  color: white;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.empty-state i {
+  font-size: 5rem;
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+.empty-state h3 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.empty-state p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.btn-reset {
+  display: inline-block;
+  padding: 12px 30px;
+  background: #667eea;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-reset:hover {
+  background: #5568d3;
+  transform: scale(1.05);
+}
+
+/* Modal Styling */
+.modern-modal {
+  border-radius: 20px;
+  border: none;
+}
+
+.modern-modal .modal-header {
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 20px 20px 0 0;
+  padding: 20px 25px;
+}
+
+.modern-modal .modal-header h5 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.modern-modal .modal-body {
+  padding: 30px 25px;
+  text-align: center;
+}
+
+.modern-modal .modal-body p {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.btn-primary-modal {
+  display: inline-block;
+  padding: 12px 40px;
+  background: #667eea;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-primary-modal:hover {
+  background: #5568d3;
+  transform: scale(1.05);
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 2rem;
   }
-
-  .product-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  
+  .filter-form {
+    flex-direction: column;
   }
-
-  .product-card img {
-    height: 220px;
-    object-fit: cover;
+  
+  .search-box, .filter-options {
+    width: 100%;
   }
-
-  .product-card .card-body {
-    padding: 20px;
+  
+  .filter-options {
+    flex-direction: column;
   }
-
-  .product-card .card-body h5 {
-    font-size: 18px;
-    font-weight: bold;
+  
+  .filter-select, .apply-btn {
+    width: 100%;
   }
-
-  .product-card .card-body p {
-    font-size: 14px;
-    color: #666;
+  
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   }
-
-  .product-card .card-body .text-success {
-    font-size: 18px;
-  }
-
-  .product-card .card-body .btn {
-    transition: background-color 0.3s ease;
-  }
-
-  .product-card .card-body .btn:hover {
-    background-color: #0056b3;
-    color: white;
-  }
-
-  /* Responsive Styles for Product Grid */
-  @media (max-width: 768px) {
-    .page-title h1 {
-      font-size: 28px;
-    }
-
-    .page-title p {
-      font-size: 14px;
-    }
-
-    .product-card .card-body h5 {
-      font-size: 16px;
-    }
-
-    .product-card .card-body p {
-      font-size: 13px;
-    }
-
-    .product-grid {
-      display: grid !important;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .product-grid > .col-lg-4,
-    .product-grid > .col-md-6,
-    .product-grid > .col-sm-12 {
-      grid-column: span 1 !important;
-      width: 100% !important;
-    }
-  }
-
-  /* Modal Styling */
-  .modal-content {
-    border-radius: 15px;
-    overflow: hidden;
-  }
-
-  .modal-header {
-    border-bottom: none;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-  }
-
-  .modal-body {
-    padding: 20px;
-  }
-
-  .btn-primary, .btn-danger {
-    border-radius: 10px;
-    transition: all 0.3s ease-in-out;
-  }
-
-  .btn-primary:hover {
-    background-color: #0056b3;
-    transform: translateY(-2px);
-  }
-
-  .btn-danger:hover {
-    background-color: #a83232;
-    transform: translateY(-2px);
-  }
-
-  .btn-close {
-    filter: invert(1);
-  }
+}
 </style>
+
+{% endblock %}
