@@ -600,6 +600,38 @@
           About Us
         </a>
       </nav>
+
+      <div class="user-actions">
+        {% if user.is_authenticated %}
+          <div class="user-dropdown-premium">
+            <!-- <button class="user-btn-premium">
+              <i class="bi bi-person-circle"></i>
+              My Account
+              <i class="bi bi-chevron-down"></i>
+            </button> -->
+            <div class="dropdown-menu-premium">
+              <a href="{% url 'user_dashboard' %}" class="dropdown-item-premium">
+                <i class="bi bi-speedometer2"></i>
+                Dashboard
+              </a>
+              <div class="dropdown-divider-premium"></div>
+              <a href="{% url 'logout' %}" class="dropdown-item-premium">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+              </a>
+            </div>
+          </div>
+        {% else %}
+          <a href="{% url 'login' %}" class="btn-premium-login">
+            <i class="bi bi-box-arrow-in-right"></i>
+            Login
+          </a>
+        {% endif %}
+        
+        <button class="mobile-toggle-premium" id="openMobileMenu">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
     </div>
   </div>
 </header>
@@ -616,6 +648,12 @@
       <div class="footer-brand">
         <h3>Ahiolu</h3>
         <p>Your one-stop marketplace for premium products and trusted professional services across Nigeria. Shop smart, connect with experts.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+        </div>
       </div>
 
       <div class="footer-section">
@@ -646,7 +684,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p>&copy;<span>Ahiolu</span>. All Rights Reserved. Made with ❤️ in Nigeria</p>
+      <p>&copy; 2025 <span>Ahiolu</span>. All Rights Reserved. Made with ❤️ in Nigeria</p>
     </div>
   </div>
 </footer>
