@@ -78,6 +78,7 @@
             <!-- Product Details -->
             <div class="product-details">
               <h3 class="product-name">{{ product.product_name }}</h3>
+              <h3 class="product-description">{{ product.product_description }}</h3>
               
               <div class="product-price-row">
                 <span class="price">₦{{ product.product_price }}</span>
@@ -351,6 +352,12 @@
 
 .product-location i {
   color: #ef4444;
+}
+
+.product-description {
+  font-size: 0.85rem;
+  color: #999;
+  font-weight: 500;
 }
 
 .product-brand {

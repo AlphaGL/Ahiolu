@@ -23,6 +23,7 @@ from django.conf import settings
 from django.views import View
 import logging
 from django.http import JsonResponse
+from django.core.paginator import Paginator
 
 
 # ===========================
@@ -84,6 +85,30 @@ class HomePageView(TemplateView):
         states = Products.objects.values_list('product_state', flat=True).distinct()  # Assuming the same states for both products and services
         cities = Products.objects.values_list('product_city', flat=True).distinct()  # Assuming the same cities for both products and services
 
+        # Get promoted items
+        promoted_products = Products.objects.filter(
+            is_promoted=True,
+            is_paid=True,
+            product_status='published'
+        ).order_by('-id')
+
+        promoted_services = Services.objects.filter(
+            is_promoted=True,
+            is_paid=True,
+            service_status='published'
+        ).order_by('-id')
+
+        
+        # Pagination for products
+        product_paginator = Paginator(promoted_products, 6)  # 6 per page
+        product_page_number = self. request.GET.get('product_page')
+        product_page_obj = product_paginator.get_page(product_page_number)
+
+        # Pagination for services
+        service_paginator = Paginator(promoted_services, 6)  # 6 per page
+        service_page_number = self.request.GET.get('service_page')
+        service_page_obj = service_paginator.get_page(service_page_number)
+
         # Add promoted items to the context
         context.update({
             "promoted_products": Products.objects.filter(is_promoted=True, product_status='published'),
@@ -100,6 +125,8 @@ class HomePageView(TemplateView):
             "selected_state": state,
             "selected_city": city,
             "selected_rating": min_rating,
+            'product_page_obj': product_page_obj,
+            'service_page_obj': service_page_obj,
         })
         
         return context
