@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     # My apps
     'main.apps.MainConfig',
     'users.apps.UsersConfig',
+    'chatbot',
 
 
     # https://youtu.be/GXz2xslhg8E?si=exzcnzs-MEKnkxcY
@@ -279,3 +280,7 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+
+GROQ_API_KEY = config('GROQ_API_KEY', default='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')
+
+GROK_API_KEY = config('GROK_API_KEY', default='')
